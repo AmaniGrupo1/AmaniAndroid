@@ -35,7 +35,7 @@ flowchart TB
 ```
 
 1. **Presentación (`presentation/` y `ui/theme/`):** las pantallas en Jetpack Compose observan flujos `StateFlow` expuestos por los ViewModels (muchos de los cuales heredan de [`BaseViewModel`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/core/viewmodel/BaseViewModel.kt) para reportar excepciones no controladas a [`CrashReporter`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/core/crash/CrashReporter.kt)) y emiten acciones del usuario mediante llamadas a funciones del ViewModel.
-2. **Dominio (`domain/`):** encapsula las reglas de negocio en 25 casos de uso (`domain/usecases/`), modelos de dominio (`domain/models/`) y el contrato [`ChatRepository`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/domain/repository/ChatRepository.kt).
+2. **Dominio (`domain/`):** encapsula las reglas de negocio en 37 casos de uso (`domain/usecases/`), modelos de dominio (`domain/models/`) y el contrato [`ChatRepository`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/domain/repository/ChatRepository.kt).
 3. **Datos (`data/` y `dto/`):** implementa los repositorios que coordinan las 16 interfaces Retrofit (`data/remoto/`), servicios Firebase, persistencia de sesión en DataStore y la base de datos local Room (`data/local/diario/`).
 
 !!! note "Matices de la arquitectura real en el código"

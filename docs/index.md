@@ -24,62 +24,76 @@ Cliente Android nativo (`v2.4`) para consultas psicológicas, agenda, diario emo
 <span>Kotlin 2.2.10</span>
 <span>Compose BOM 2026.04.01</span>
 <span>Koin 4.1.1</span>
-<span>43 rutas</span>
+<span>47 rutas</span>
 </div>
 
 Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versiones salen de [`gradle/libs.versions.toml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/gradle/libs.versions.toml) y [`app/build.gradle.kts`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/build.gradle.kts).
 
+## ¿Qué quieres hacer?
+
 <div class="grid cards" markdown>
 
--   :material-rocket-launch:{ .lg .middle } **Primeros pasos**
+-   :material-rocket-launch:{ .lg .middle } **Ejecutar la app**
 
     ---
 
-    JDK 17, Android SDK API 36, secretos locales, compilación y pruebas.
+    Instala JDK 17 y el SDK, compila y abre la app en un emulador.
 
-    [:octicons-arrow-right-24: Puesta en marcha](empezar/puesta-en-marcha.md)
+    [:octicons-arrow-right-24: Puesta en marcha](empezar/puesta-en-marcha.md) · [Primera ejecución](empezar/primera-ejecucion.md)
 
--   :material-sitemap:{ .lg .middle } **Arquitectura**
-
-    ---
-
-    Clean + MVVM, flujo unidireccional y paquetes del módulo `:app`.
-
-    [:octicons-arrow-right-24: Ver arquitectura](arquitectura/index.md)
-
--   :material-cellphone:{ .lg .middle } **UI y navegación**
+-   :material-source-pull:{ .lg .middle } **Contribuir al código**
 
     ---
 
-    Material 3 (`AppTheme`), pantallas Compose por rol y grafo de 43 rutas.
+    Añade pantallas, endpoints o tablas siguiendo las convenciones reales del proyecto.
 
-    [:octicons-arrow-right-24: Ver capa UI](arquitectura/capa-ui.md)
+    [:octicons-arrow-right-24: Guías prácticas](guias/index.md) · [Cómo contribuir](proyecto/contribuir.md)
 
--   :material-database-sync-outline:{ .lg .middle } **Datos, API y DI**
-
-    ---
-
-    Retrofit, diario offline con Room + WorkManager y módulos Koin.
-
-    [:octicons-arrow-right-24: Ver capa de datos](arquitectura/datos-y-persistencia.md)
-
--   :material-flask-outline:{ .lg .middle } **Calidad y entrega**
+-   :material-sitemap:{ .lg .middle } **Entender la arquitectura**
 
     ---
 
-    Suites unitarias, Test Lab, APK firmado, permisos y tokens.
+    Clean + MVVM, flujo unidireccional, capas, navegación y datos.
 
-    [:octicons-arrow-right-24: Ver testing](calidad/testing.md)
+    [:octicons-arrow-right-24: Arquitectura](arquitectura/index.md) · [Capa de datos](arquitectura/datos-y-persistencia.md)
 
--   :material-compass-outline:{ .lg .middle } **Decisiones**
+-   :material-account-group-outline:{ .lg .middle } **Ver qué hace cada rol**
 
     ---
 
-    `DEC-01` a `DEC-10`, limitaciones, roadmap y mantenimiento de docs.
+    Pantallas de paciente, psicólogo y administración, y los módulos de chat y diario.
 
-    [:octicons-arrow-right-24: Ver decisiones](proyecto/limitaciones.md)
+    [:octicons-arrow-right-24: Por rol](funcionalidades/index.md) · [Chat](funcionalidades/chat/index.md)
+
+-   :material-ship-wheel:{ .lg .middle } **Publicar y operar**
+
+    ---
+
+    CI/CD, release firmado, secretos y seguridad.
+
+    [:octicons-arrow-right-24: CI/CD](calidad/ci-cd.md) · [Publicar una release](guias/publicar-release.md)
+
+-   :material-compass-outline:{ .lg .middle } **Seguir las decisiones**
+
+    ---
+
+    Registro de decisiones (ADR), roadmap y registro de cambios.
+
+    [:octicons-arrow-right-24: Decisiones](decisiones/index.md) · [Roadmap](roadmap.md) · [Cambios](changelog.md)
 
 </div>
+
+## El proyecto en cifras
+
+| Dato | Valor | Dónde se verifica |
+|---|---|---|
+| Versión de la app | `2.4` (`versionCode 6`) | `app/build.gradle.kts` |
+| Rutas de navegación | 47 | `Screens.kt` y `NavGraph.kt` |
+| Casos de uso | 37 | `domain/usecases/` |
+| ViewModels | 38 (incluye `BaseViewModel`) | `presentation/viewmodels/` y `core/viewmodel/` |
+| Interfaces Retrofit | 16 | `data/remoto/` |
+| Archivos de tests unitarios | 86 (415 pruebas) | `app/src/test/` |
+| Idiomas | Español, inglés y catalán | `res/values*/strings.xml` |
 
 ## Qué cubre cada rol
 
@@ -89,23 +103,23 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     ---
 
-    Cuestionario, citas y pago Stripe, Jitsi, chat con adjuntos, diario offline, historial y tickets.
+    Citas con pago Stripe y videollamada Jitsi, chat con adjuntos, diario emocional sin conexión, historial clínico en PDF y soporte.
 
 -   :material-account-tie:{ .lg .middle } **Psicólogo**
 
     ---
 
-    Agenda, horarios, alta de pacientes, historial clínico, chat, estadísticas Vico y perfil.
+    Agenda y disponibilidad, pacientes e historial clínico, chat, estadísticas Vico y perfil profesional.
 
 -   :material-shield-account:{ .lg .middle } **Administración**
 
     ---
 
-    Altas, roles, asignación de psicólogo, tests, terapias, situaciones y documentos legales.
+    Altas y bajas, asignación de psicólogo, cambio de rol, terapias, situaciones y documentos legales.
 
 </div>
 
-## Flujo de arquitectura
+## Flujo de la arquitectura
 
 ```mermaid
 flowchart LR
@@ -120,7 +134,18 @@ flowchart LR
 !!! note "Alcance del repositorio"
     Este repositorio es el cliente Android (`:app`). El servidor REST en Cloud Run vive aparte. Tabla de versiones: [Build y configuración](referencia/configuracion.md). Capturas: [Demo y capturas](empezar/demo-y-capturas.md).
 
+## Cómo se organiza esta documentación
+
+| Sección | Para qué sirve |
+|---|---|
+| **Empezar** | Tutorial: ver la app funcionando y resolver las dudas más frecuentes |
+| **Guías** | Recetas para completar una tarea concreta |
+| **Arquitectura** y **Funcionalidades** | Explicación de cómo y por qué está hecho |
+| **Referencia** y **Diseño** | Datos exactos: endpoints, permisos, versiones, tokens de diseño |
+| **Calidad y entrega** | Tests, CI/CD y seguridad |
+| **Proyecto** | Decisiones, roadmap, cambios, limitaciones y cómo contribuir |
+
 ## Siguientes pasos
 
 - Compila en local con [Puesta en marcha](empezar/puesta-en-marcha.md).
-- Recorre paquetes en [Arquitectura](arquitectura/index.md) y [Estructura del proyecto](arquitectura/estructura-proyecto.md).
+- Recorre los paquetes en [Arquitectura](arquitectura/index.md) y [Estructura del proyecto](arquitectura/estructura-proyecto.md).

@@ -9,8 +9,7 @@ Esta página documenta los dos flujos de trabajo de **GitHub Actions** definidos
 | **CI** | [`ci.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/ci.yml) | `push` y `pull_request` a `master`, `main`, `develop`; `workflow_dispatch` | **`build`**: ejecuta `./gradlew testDebugUnitTest`, compila `assembleDebug` y `assembleDebugAndroidTest` y sube los APK como artefactos (7 días) junto con el informe de tests. **`test-lab`** (necesita `build`, se omite en PR desde forks): lanza un **Robo Test** (5 min) y un **test de instrumentación** (10 min) sobre esos mismos APK en un `panther` (Pixel 7), API 33, locale `es`. |
 | **Entrega** | [`entrega.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/entrega.yml) | `pull_request`, `push` a `master`, etiqueta `v*` y `workflow_dispatch` (con `tag` opcional) | **`docs`**: Dokka + `mkdocs build --strict`, y `mkdocs gh-deploy` en `master`. **`release`** (etiqueta `v*` o `tag` indicado): decodifica `ANDROID_KEYSTORE_BASE64`, compila `assembleRelease` y publica `amani-<version>.apk` en GitHub Releases. |
 
-!!! note "Android SDK en el runner"
-    `ubuntu-latest` ya incluye el Android SDK. Los workflows solo aceptan las licencias con `sdkmanager --licenses`; el paso `android-actions/setup-android@v3` se retiró porque fallaba (`Failed to find package 'tools'`) antes de compilar.
+**Android SDK en el runner.** `ubuntu-latest` ya incluye el Android SDK. Los workflows solo aceptan las licencias con `sdkmanager --licenses`; el paso `android-actions/setup-android@v3` se retiró porque fallaba (`Failed to find package 'tools'`) antes de compilar.
 
 ## Caché y tiempos de CI
 

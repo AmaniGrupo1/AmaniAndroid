@@ -84,7 +84,7 @@ Dentro de esos ficheros, enlaza a páginas del sitio con la ruta del repositorio
 
 - Contrasta siempre rutas, comandos y propiedades con el código fuente y los workflows vigentes en [`.github/workflows/`](https://github.com/AmaniGrupo1/AmaniAndroid/tree/master/.github/workflows).
 - Escribe en español conservando los términos técnicos de Android en inglés (`ViewModel`, `Composable`, `StateFlow`, `Room`, `DataStore`).
-- Mantén un único `# H1` por página, diagramas Mermaid de hasta 15 nodos, fragmentos reales de código de hasta 15 líneas y un máximo de dos admoniciones (`note`, `tip`, `warning`) por página.
+- Mantén un único `# H1` por página, diagramas Mermaid de hasta 15 nodos, fragmentos reales de código de hasta 15 líneas y un máximo de dos admoniciones de contenido (`note`, `tip`, `warning`) por página, sin contar el bloque «Pendiente de confirmar» ni los desplegables de la FAQ.
 - La marca del sitio está en [`DESIGN.md`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/DESIGN.md) y `docs/stylesheets/extra.css`: acento `#635A79` / `#CDC1E5`, Inter y JetBrains Mono. No sustituyas el logo de `docs/assets/logo.png` por un gráfico inventado.
 - No publiques contraseñas, tokens JWT, datos personales, configuraciones reales de Firebase ni claves de firma.
 - Registra cualquier dato que requiera validación externa con un bloque visible `!!! question "Pendiente de confirmar"` (ver arriba).

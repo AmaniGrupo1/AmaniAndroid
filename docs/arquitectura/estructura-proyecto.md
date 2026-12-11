@@ -37,7 +37,7 @@ AmaniAndroid/
     ├── proguard-rules.pro      # Reglas de retención para Crashlytics y trazas
     └── src/
         ├── main/               # Código de producción, AndroidManifest.xml y recursos
-        ├── test/               # 84 archivos de pruebas unitarias JVM
+        ├── test/               # 86 archivos de pruebas unitarias JVM
         └── androidTest/        # 5 archivos de pruebas instrumentadas / Compose UI
 ```
 
@@ -64,11 +64,11 @@ org.ies.tierno.applicationamani/
 │   ├── events/                 # Eventos de dominio
 │   ├── models/                 # Modelos de negocio y enums (Rol, EstadoCita, SyncStatus, TicketSoporte)
 │   ├── repository/             # Contrato ChatRepository
-│   └── usecases/               # 25 casos de uso agrupados por feature
+│   └── usecases/               # 37 casos de uso agrupados por feature
 ├── dto/                        # Objetos de transferencia de datos (peticiones y respuestas REST)
 ├── presentation/
 │   ├── components/             # Componentes heredados (BottomBar)
-│   ├── navigation/             # Screens (sealed class con 43 rutas), NavGraph y NavExtensions
+│   ├── navigation/             # Screens (sealed class con 47 rutas), NavGraph y NavExtensions
 │   ├── screens/profile/        # Pantallas de perfil (PacienteProfileScreen, PsicologoProfileScreen)
 │   ├── ui/                     # Pantallas por rol (AdminView, pacienteView, psicologoView, chat, diario...)
 │   └── viewmodels/             # 38 ViewModels organizados por feature

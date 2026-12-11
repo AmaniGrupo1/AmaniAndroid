@@ -47,7 +47,7 @@ git diff --name-only "$BASE_HASH"..HEAD -- . ':!docs' # (2)!
 - [ ] He revisado la tabla superior y actualizado las páginas de `docs/` afectadas por mis cambios en el código.
 - [ ] He verificado que las versiones citadas coinciden con `gradle/libs.versions.toml` y `app/build.gradle.kts`.
 - [ ] Ningún fragmento o página incluye valores reales de `local.properties`, `google-services.json`, keystores ni tokens.
-- [ ] Cada página modificada mantiene un único `# H1`, un máximo de 2 admoniciones y cierra con `## Siguientes pasos`.
+- [ ] Cada página modificada mantiene un único `# H1`, un máximo de 2 admoniciones de contenido (el bloque «Pendiente de confirmar» y los desplegables de la FAQ no cuentan) y cierra con `## Siguientes pasos`.
 - [ ] He ejecutado `mkdocs build --strict` sin errores ni advertencias de enlaces rotos.
 
 !!! tip "Validación automática en CI"

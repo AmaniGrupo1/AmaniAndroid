@@ -68,7 +68,7 @@ buildConfigField(
     ./gradlew qualityCheck # (2)!
     ```
 
-    1. Ejecuta las 84 clases de test unitario en la JVM local.
+    1. Ejecuta los tests unitarios de la JVM local (86 archivos en `app/src/test`).
     2. Ejecuta `testDebugUnitTest`, `detekt`, `ktlintCheck`, `lintDebug` y `koverHtmlReportDebug`.
 
 === "Windows"
