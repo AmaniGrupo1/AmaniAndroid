@@ -48,8 +48,4 @@ dokka {
 ## Siguientes pasos
 
 - Consulta [API y endpoints](api-endpoints.md) para ver las rutas HTTP declaradas en Retrofit.
-- Revisa [Estructura del proyecto](../estructura-proyecto.md) para recorrer los paquetes documentados.
-
-*[API]: Application Programming Interface
-*[HTML]: HyperText Markup Language
-*[CI]: Continuous Integration (Integración continua)
+- Revisa [Estructura del proyecto](../arquitectura/estructura-proyecto.md) para recorrer los paquetes documentados.

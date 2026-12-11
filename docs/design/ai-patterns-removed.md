@@ -158,3 +158,7 @@ Registro estructurado (**Antes / Después**) de los patrones visuales genéricos
 - **Pruebas unitarias:** **402 pruebas unitarias pasando al 100%** (`:app:testDebugUnitTest`).
 - **Compilación de la aplicación:** `assembleDebug` completada con éxito (`BUILD SUCCESSFUL`).
 
+## Siguientes pasos
+
+- Consulta las reglas vigentes en el [Sistema de diseño](design-system.md).
+- Revisa el [registro de decisiones](../decisiones/index.md) para el contexto de cada refactor.

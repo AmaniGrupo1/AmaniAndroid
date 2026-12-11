@@ -35,6 +35,6 @@ Clean Architecture + MVVM: `presentation (Compose screens → ViewModels/StateFl
 
 - Package/folder names are Spanish and partly inconsistent: use `data/remoto` (APIs) and `data/repositorio` (repository classes). `data/repository` holds only a stray `ChatRepositoryImpl` — don't add new code there; domain repository interfaces are in `domain/repository`.
 - Code comments/KDoc are written in Spanish; keep that style (KDoc on public classes, as in `AmaniApplication`/`RetrofitModule`).
-- UI design decisions are recorded in `DECISIONES.md` (DEC-xx) and `docs/design.md`; follow them: brand lilac `#CCC0E4` used as container/seed color with WCAG AA-compliant primary, dynamic color off by default, max 2 font families (Nunito + Roboto), semantic status colors only with icon + text, no Compose `Color` in domain/data layers. Theme entry point is `ApplicationAmaniTheme` (`ui/theme`).
+- UI design decisions are recorded in `DECISIONES.md` (DEC-xx) and `docs/design/index.md`; follow them: brand lilac `#CCC0E4` used as container/seed color with WCAG AA-compliant primary, dynamic color off by default, max 2 font families (Nunito + Roboto), semantic status colors only with icon + text, no Compose `Color` in domain/data layers. Theme entry point is `ApplicationAmaniTheme` (`ui/theme`).
 - Detekt/ktlint use `android.set(true)` style; imports are sorted lexicographically.
 - CI (`.github/workflows`): debug APK build on push/PR to `main`/`master`/`develop`, Firebase Test Lab, and signed release APK.

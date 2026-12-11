@@ -8,18 +8,28 @@ edit_uri: edit/master/docs/
 remote_branch: gh-pages
 docs_dir: docs
 site_dir: site
+strict: true
+
+# Los avisos rompen la compilación (--strict): enlaces rotos, anclas inexistentes y páginas fuera del nav.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
 
 not_in_nav: |
   404.md
+  decisiones/dec-*.md
 
 exclude_docs: |
   .gitignore
   dokka-init.gradle
-  deployment_info.txt
-  ERROR_REPORT_PsicologoProfile.md
-  README-CHAT-DIARIO.md
-  design.md
-  design/**
+  includes/
 
 theme:
   name: material
@@ -66,7 +76,9 @@ theme:
     - content.code.annotate
     - content.tabs.link
     - content.tooltips
+    - content.footnote.tooltips
     - content.action.edit
+    - content.action.view
 
 copyright: Documentación de Amani Psicología · cliente Android
 
@@ -80,11 +92,36 @@ extra_css:
   - stylesheets/extra.css
 
 plugins:
-  - search
+  - search:
+      lang: es
+  # Páginas virtuales generadas desde ficheros de la raíz (ADR, changelog, roadmap, CONTRIBUTING).
+  - gen-files:
+      scripts:
+        - scripts/docs/gen_pages.py
+  # Mantiene vivas las URLs antiguas tras la reestructuración (ver docs/desarrollo/mantener-documentacion.md).
+  - redirects:
+      redirect_maps:
+        puesta-en-marcha.md: empezar/puesta-en-marcha.md
+        demo-y-capturas.md: empezar/demo-y-capturas.md
+        estructura-proyecto.md: arquitectura/estructura-proyecto.md
+        capa-ui.md: arquitectura/capa-ui.md
+        navegacion.md: arquitectura/navegacion.md
+        referencia/datos-y-persistencia.md: arquitectura/datos-y-persistencia.md
+        inyeccion-dependencias.md: arquitectura/inyeccion-dependencias.md
+        manifest-y-permisos.md: referencia/manifest-y-permisos.md
+        calidad-y-testing.md: calidad/testing.md
+        despliegue.md: calidad/ci-cd.md
+        seguridad-y-alcance.md: calidad/seguridad-y-privacidad.md
+        limitaciones-y-roadmap.md: proyecto/limitaciones.md
+        sobre-el-proyecto.md: proyecto/sobre-el-proyecto.md
+        contribuir-documentacion.md: proyecto/contribuir-documentacion.md
+        chat-auditoria.md: funcionalidades/chat/pruebas-y-auditoria.md
   - glightbox
   - minify:
       minify_html: true
+  # En clones superficiales (sin historial) usa DOCS_GIT_DATES=false para evitar avisos.
   - git-revision-date-localized:
+      enabled: !ENV [DOCS_GIT_DATES, true]
       enable_creation_date: false
       fallback_to_build_date: true
       enable_git_follow: false
@@ -114,7 +151,10 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.keys
   - pymdownx.mark
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      check_paths: true
+      auto_append:
+        - docs/includes/abbreviations.md
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -128,28 +168,56 @@ markdown_extensions:
 
 nav:
   - Inicio: index.md
-  - Primeros pasos:
-      - Puesta en marcha: puesta-en-marcha.md
-      - Demo y capturas: demo-y-capturas.md
+  - Empezar:
+      - Puesta en marcha: empezar/puesta-en-marcha.md
+      - Primera ejecución: empezar/primera-ejecucion.md
+      - Demo y capturas: empezar/demo-y-capturas.md
+      - Preguntas frecuentes: empezar/faq.md
+  - Guías:
+      - Resumen: guias/index.md
+      - Añadir una pantalla: guias/anadir-pantalla.md
+      - Añadir un endpoint: guias/anadir-endpoint.md
+      - Añadir una tabla Room: guias/anadir-tabla-room.md
+      - Depurar el chat: guias/depurar-chat.md
+      - Publicar una release: guias/publicar-release.md
+      - Rotar secretos: guias/rotar-secretos.md
   - Arquitectura:
-      - Visión general: arquitectura.md
-      - Estructura del proyecto: estructura-proyecto.md
-  - Guía técnica:
-      - Capa UI: capa-ui.md
-      - Navegación: navegacion.md
-      - Capa de datos: referencia/datos-y-persistencia.md
+      - Visión general: arquitectura/index.md
+      - Estructura del proyecto: arquitectura/estructura-proyecto.md
+      - Capa UI: arquitectura/capa-ui.md
+      - Navegación: arquitectura/navegacion.md
+      - Capa de datos: arquitectura/datos-y-persistencia.md
+      - Inyección de dependencias: arquitectura/inyeccion-dependencias.md
+  - Funcionalidades:
+      - Por rol: funcionalidades/index.md
+      - Chat:
+          - Visión general: funcionalidades/chat/index.md
+          - Flujo de mensajes: funcionalidades/chat/flujo-de-mensajes.md
+          - Estados y sincronización: funcionalidades/chat/estados-y-sincronizacion.md
+          - Seguridad: funcionalidades/chat/seguridad.md
+          - Pruebas y auditoría: funcionalidades/chat/pruebas-y-auditoria.md
+      - Diario emocional: funcionalidades/diario-emocional.md
+  - Referencia:
       - API y endpoints: referencia/api-endpoints.md
-      - Inyección de dependencias: inyeccion-dependencias.md
       - Build y configuración: referencia/configuracion.md
-      - Manifest y permisos: manifest-y-permisos.md
+      - Manifest y permisos: referencia/manifest-y-permisos.md
       - Referencia Kotlin: referencia/kotlin.md
-      - Auditoría del chat: chat-auditoria.md
+      - Glosario: referencia/glosario.md
+  - Diseño:
+      - Guía de diseño: design/index.md
+      - Sistema de diseño: design/design-system.md
+      - Auditoría de paleta: design/palette-audit.md
+      - Patrones eliminados: design/ai-patterns-removed.md
   - Calidad y entrega:
-      - Testing y calidad: calidad-y-testing.md
-      - CI/CD y publicación: despliegue.md
-      - Seguridad y privacidad: seguridad-y-alcance.md
+      - Testing y calidad: calidad/testing.md
+      - CI/CD y publicación: calidad/ci-cd.md
+      - Seguridad y privacidad: calidad/seguridad-y-privacidad.md
   - Proyecto:
-      - Decisiones y roadmap: limitaciones-y-roadmap.md
-      - Sobre el proyecto: sobre-el-proyecto.md
-      - Contribuir a la documentación: contribuir-documentacion.md
+      - Sobre el proyecto: proyecto/sobre-el-proyecto.md
+      - Decisiones (ADR): decisiones/index.md
+      - Roadmap: roadmap.md
+      - Registro de cambios: changelog.md
+      - Limitaciones conocidas: proyecto/limitaciones.md
+      - Contribuir al código: proyecto/contribuir.md
+      - Contribuir a la documentación: proyecto/contribuir-documentacion.md
       - Mantener la documentación: desarrollo/mantener-documentacion.md

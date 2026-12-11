@@ -59,16 +59,14 @@ buildTypes {
 | `GCP_SA_KEY` y `GCP_PROJECT_ID` | GitHub Secrets en workflows CI | Autenticación frente a Google Cloud (Secret Manager y Firebase Test Lab). |
 
 !!! warning "Seguridad de archivos de configuración"
-    Nunca publiques el contenido de `local.properties`, `google-services.json` ni `release.keystore`. Consulta [Seguridad y privacidad](../seguridad-y-alcance.md) para revisar las advertencias sobre archivos seguidos por Git.
+    Nunca publiques el contenido de `local.properties`, `google-services.json` ni `release.keystore`. Consulta [Seguridad y privacidad](../calidad/seguridad-y-privacidad.md) para revisar las advertencias sobre archivos seguidos por Git.
 
-<!-- TODO: confirmar cómo seleccionar un backend local o de staging mediante BuildConfig sin editar RetrofitModule.kt -->
+!!! question "Pendiente de confirmar"
+    Estos datos dependen del equipo y no se pueden verificar en el repositorio:
+
+    - Cómo seleccionar un backend local o de staging mediante BuildConfig sin editar RetrofitModule.kt.
 
 ## Siguientes pasos
 
-- Revisa cómo se automatizan las compilaciones en [CI/CD y publicación](../despliegue.md).
-- Consulta [Testing y calidad](../calidad-y-testing.md) para ver la configuración de Kover, Detekt y ktlint.
-
-*[JNI]: Java Native Interface
-*[NDK]: Native Development Kit
-*[CI]: Continuous Integration (Integración continua)
-*[GCP]: Google Cloud Platform
+- Revisa cómo se automatizan las compilaciones en [CI/CD y publicación](../calidad/ci-cd.md).
+- Consulta [Testing y calidad](../calidad/testing.md) para ver la configuración de Kover, Detekt y ktlint.

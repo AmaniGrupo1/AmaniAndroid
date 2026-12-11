@@ -13,6 +13,14 @@
   Conecta a <strong>administradores</strong>, <strong>psicólogos</strong> y <strong>pacientes</strong> a través de una interfaz moderna construida con Jetpack Compose y un backend REST.
 </p>
 
+<p align="center">
+  📚 <strong><a href="https://amanigrupo1.github.io/AmaniAndroid/">Documentación completa</a></strong> ·
+  <a href="https://amanigrupo1.github.io/AmaniAndroid/empezar/puesta-en-marcha/">Puesta en marcha</a> ·
+  <a href="https://amanigrupo1.github.io/AmaniAndroid/decisiones/">Decisiones</a> ·
+  <a href="CHANGELOG.md">Cambios</a> ·
+  <a href="CONTRIBUTING.md">Contribuir</a>
+</p>
+
 ---
 
 ## 📋 Tabla de Contenidos

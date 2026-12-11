@@ -360,3 +360,8 @@ Generados con `SchemeContent(seed = #CCC0E4)` (paletas tonales) y mapeo estánda
 4. Los colores semánticos (estados de cita) no se armonizarían con una paleta dinámica.
 
 Si en el futuro se quiere ofrecer, debería ser una opción explícita en Ajustes ("Usar colores del sistema"), no el comportamiento por defecto.
+
+## Siguientes pasos
+
+- Consulta cómo quedó implementada la paleta en el [Sistema de diseño](design-system.md).
+- Revisa las decisiones asociadas: [DEC-01](../decisiones/dec-01.md) (color de marca) y [DEC-02](../decisiones/dec-02.md) (Dynamic Color).

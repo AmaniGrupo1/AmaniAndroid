@@ -13,7 +13,7 @@ hide:
 
 Cliente Android nativo (`v2.4`) para consultas psicológicas, agenda, diario emocional y chat entre pacientes, psicólogos y administración.
 
-[Empezar :material-arrow-right:](puesta-en-marcha.md){ .md-button .md-button--primary }
+[Empezar :material-arrow-right:](empezar/puesta-en-marcha.md){ .md-button .md-button--primary }
 [Ver en GitHub :fontawesome-brands-github:](https://github.com/AmaniGrupo1/AmaniAndroid){ .md-button }
 
 </div>
@@ -37,7 +37,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     JDK 17, Android SDK API 36, secretos locales, compilación y pruebas.
 
-    [:octicons-arrow-right-24: Puesta en marcha](puesta-en-marcha.md)
+    [:octicons-arrow-right-24: Puesta en marcha](empezar/puesta-en-marcha.md)
 
 -   :material-sitemap:{ .lg .middle } **Arquitectura**
 
@@ -45,7 +45,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     Clean + MVVM, flujo unidireccional y paquetes del módulo `:app`.
 
-    [:octicons-arrow-right-24: Ver arquitectura](arquitectura.md)
+    [:octicons-arrow-right-24: Ver arquitectura](arquitectura/index.md)
 
 -   :material-cellphone:{ .lg .middle } **UI y navegación**
 
@@ -53,7 +53,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     Material 3 (`AppTheme`), pantallas Compose por rol y grafo de 43 rutas.
 
-    [:octicons-arrow-right-24: Ver capa UI](capa-ui.md)
+    [:octicons-arrow-right-24: Ver capa UI](arquitectura/capa-ui.md)
 
 -   :material-database-sync-outline:{ .lg .middle } **Datos, API y DI**
 
@@ -61,7 +61,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     Retrofit, diario offline con Room + WorkManager y módulos Koin.
 
-    [:octicons-arrow-right-24: Ver capa de datos](referencia/datos-y-persistencia.md)
+    [:octicons-arrow-right-24: Ver capa de datos](arquitectura/datos-y-persistencia.md)
 
 -   :material-flask-outline:{ .lg .middle } **Calidad y entrega**
 
@@ -69,7 +69,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     Suites unitarias, Test Lab, APK firmado, permisos y tokens.
 
-    [:octicons-arrow-right-24: Ver testing](calidad-y-testing.md)
+    [:octicons-arrow-right-24: Ver testing](calidad/testing.md)
 
 -   :material-compass-outline:{ .lg .middle } **Decisiones**
 
@@ -77,7 +77,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
     `DEC-01` a `DEC-10`, limitaciones, roadmap y mantenimiento de docs.
 
-    [:octicons-arrow-right-24: Ver decisiones](limitaciones-y-roadmap.md)
+    [:octicons-arrow-right-24: Ver decisiones](proyecto/limitaciones.md)
 
 </div>
 
@@ -118,20 +118,9 @@ flowchart LR
 ```
 
 !!! note "Alcance del repositorio"
-    Este repositorio es el cliente Android (`:app`). El servidor REST en Cloud Run vive aparte. Tabla de versiones: [Build y configuración](referencia/configuracion.md). Capturas: [Demo y capturas](demo-y-capturas.md).
+    Este repositorio es el cliente Android (`:app`). El servidor REST en Cloud Run vive aparte. Tabla de versiones: [Build y configuración](referencia/configuracion.md). Capturas: [Demo y capturas](empezar/demo-y-capturas.md).
 
 ## Siguientes pasos
 
-- Compila en local con [Puesta en marcha](puesta-en-marcha.md).
-- Recorre paquetes en [Arquitectura](arquitectura.md) y [Estructura del proyecto](estructura-proyecto.md).
-
-*[REST]: Representational State Transfer
-*[MVVM]: Model-View-ViewModel
-*[UDF]: Unidirectional Data Flow (Flujo de datos unidireccional)
-*[DI]: Dependency Injection (Inyección de dependencias)
-*[SDK]: Software Development Kit
-*[JDK]: Java Development Kit
-*[AGP]: Android Gradle Plugin
-*[BOM]: Bill of Materials
-*[RTDB]: Firebase Realtime Database
-*[APK]: Android Package Kit
+- Compila en local con [Puesta en marcha](empezar/puesta-en-marcha.md).
+- Recorre paquetes en [Arquitectura](arquitectura/index.md) y [Estructura del proyecto](arquitectura/estructura-proyecto.md).
