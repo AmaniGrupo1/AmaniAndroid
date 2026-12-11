@@ -18,18 +18,22 @@ Esta página documenta la gestión de autenticación, tráfico de red, almacenam
 
 ## Gestión de secretos y estado de `.gitignore`
 
-[`.gitignore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.gitignore) excluye `local.properties`, `/secrets.properties`, `*.keystore`, `*.jks` y `keystore.properties`:
+[`.gitignore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.gitignore) excluye `local.properties`, `/secrets.properties`, `*.keystore`, `*.jks`, `*.p12`, `*.pfx`, `*.pem`, `*.keystore.b64` y `keystore.properties`:
 
 ```gitignore title=".gitignore"
 local.properties
 /secrets.properties
 *.keystore
 *.jks
+*.p12
+*.pfx
+*.pem
+*.keystore.b64
 keystore.properties
 ```
 
 - **`app/google-services.json` sí está versionado** (su exclusión aparece comentada). Contiene la clave de API de cliente de Firebase, que es un identificador y no un secreto; restríngela en Google Cloud Console por paquete y huella SHA-1. Los workflows lo sustituyen por el secreto `GOOGLE_SERVICES_JSON`.
-- **`app/release.keystore` ya no está versionado**, pero sigue en el historial de git (se añadió en el commit `22aa9a65f`). No se reescribió el historial: trátalo como expuesto y consulta [Rotar secretos](../guias/rotar-secretos.md).
+- **`app/release.keystore` ya no está versionado**, pero sigue en el historial de git (se añadió en el commit `22aa9a65f`). El repositorio es público: trátalo como expuesto hasta rotar la clave. La purga del historial y la rotación están propuestas en [DEC-17](../decisiones/dec-17.md) y descritas en [Rotar secretos](../guias/rotar-secretos.md); aún no se han ejecutado. El CI rechaza cualquier `*.keystore`, `*.jks`, `*.p12` o `*.pfx` versionado.
 - No hay ningún otro archivo con aspecto de credencial versionado.
 
 ## Reglas de Firebase del chat

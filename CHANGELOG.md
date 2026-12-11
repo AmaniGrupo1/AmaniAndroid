@@ -11,6 +11,8 @@ Todos los cambios relevantes del cliente Android de Amani. El formato sigue [Kee
 - Documentación reestructurada como sitio de proyecto: portada por audiencias, guías prácticas, sección propia del chat y del diario emocional, sistema de diseño publicado, FAQ y glosario.
 - Registro de decisiones (ADR) y este registro de cambios generados desde `DECISIONES.md` y `CHANGELOG.md`.
 - `CONTRIBUTING.md` con la guía de contribución.
+- El CI rechaza almacenes de claves versionados (`*.keystore`, `*.jks`, `*.p12`, `*.pfx`) y `.gitignore` cubre también `*.p12`, `*.pfx`, `*.pem` y `*.keystore.b64`.
+- DEC-17 (propuesta): rotación de la clave de firma y purga de `app/release.keystore` del historial.
 
 ### Cambiado
 

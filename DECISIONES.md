@@ -172,5 +172,12 @@ Registro de decisiones (ADR) del proyecto: ambigüedades o restricciones en conf
 - **Área:** CI/CD
 - **Contexto:** CodeQL seguía fallando en `validateSigningRelease` porque `app/release.keystore` estaba versionado (`exists()` era `true`) sin contraseña ni alias; además `file("release.keystore")` se resolvía contra `app/`, no contra la raíz donde `entrega.yml` escribe el keystore del secreto. Firebase Test Lab fallaba por permisos de GCP.
 - **Decisión:** crear y asignar el `signingConfig` solo con keystore + contraseña + alias (de `local.properties` o entorno); dejar de versionar el keystore (`git rm --cached`, `.gitignore`); `test-lab` condicionado a `vars.TEST_LAB_ENABLED`; actions a versiones con runtime Node 24.
-- **Riesgo abierto:** `app/release.keystore` sigue en el historial de git. Si es el de producción debe considerarse expuesto y rotarse (p. ej. restablecer la clave de subida en Play Console). No se reescribe el historial.
+- **Riesgo abierto:** `app/release.keystore` sigue en el historial de git. Si es el de producción debe considerarse expuesto y rotarse (p. ej. restablecer la clave de subida en Play Console). Este riesgo se aborda en DEC-17.
 
+## DEC-17 · Purga del keystore del historial y rotación de la clave de firma
+
+- **Estado:** Propuesta
+- **Área:** Seguridad
+- **Contexto:** `app/release.keystore` se añadió en `22aa9a65f` (26 de mayo de 2026) y se dejó de versionar en DEC-16, pero sigue en el historial de `master`, `login`, `copilot/fix-analyze-java-kotlin`, `dependabot/gradle/org.bouncycastle-bcprov-jdk15to18-1.84` y de la rama de trabajo, y el repositorio es público. Las contraseñas no están en git. La clave solo firma compilaciones de pruebas distribuidas con Firebase App Distribution.
+- **Decisión:** (1) rotar la clave: un almacén nuevo con alias distinto, sustituir los tres secretos de Actions y la contraseña en Secret Manager, y repartir una compilación nueva (los testers deben reinstalar); (2) reescribir el historial solo en los commits que descienden de `22aa9a65f`, sin tocar `main`, `gh-pages` ni `feature/*`, y subirlo con `--force-with-lease`; (3) pedir a GitHub Soporte que borre `refs/pull/*` y las vistas en caché; (4) rechazar en CI cualquier `*.keystore`, `*.jks`, `*.p12` o `*.pfx` versionado.
+- **Consecuencias:** purgar no revoca nada: quien clonó el repositorio desde mayo conserva el archivo, y los commits antiguos siguen accesibles por SHA hasta que Soporte los limpie. La rotación es la mitigación real. Tras la reescritura, los PR abiertos de esas ramas y todos los clones deben rehacerse sobre el historial nuevo. El estado pasará a «Aceptada» cuando se confirme que la purga y la rotación se ejecutaron.

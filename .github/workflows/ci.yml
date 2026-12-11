@@ -39,6 +39,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Rechazar claves de firma versionadas
+        run: |
+          if git ls-files | grep -Ei '\.(keystore|jks|p12|pfx)$'; then
+            echo "::error::Hay almacenes de claves versionados. Quítalos con git rm --cached y rota la clave (docs/guias/rotar-secretos.md)."
+            exit 1
+          fi
+
       - name: JDK 17
         uses: actions/setup-java@v5
         with:

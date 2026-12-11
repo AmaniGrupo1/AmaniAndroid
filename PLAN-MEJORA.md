@@ -6,7 +6,7 @@ Backlog vivo del proyecto. Se divide en las prioridades inmediatas y un plan gen
 
 ### Seguridad (P0)
 
-1. **Rotar el keystore de release** que estuvo versionado en `app/release.keystore`. Sigue en el historial de git: si es el de producción, considéralo expuesto (por ejemplo, restablece la clave de subida en Play Console).
+1. **Rotar el keystore de release y purgarlo del historial** ([DEC-17](DECISIONES.md)). `app/release.keystore` sigue en el historial de git de un repositorio público: considéralo expuesto. Pasos: clave nueva con alias distinto, secretos de Actions y Secret Manager, nueva compilación en App Distribution (los testers reinstalan), reescritura de las 5 ramas afectadas con `--force-with-lease` y petición a GitHub Soporte para limpiar `refs/pull/*`.
 2. Confirmar con el backend el formato de `auth.uid` y desplegar las reglas de Firebase endurecidas tras probarlas con el emulador ([DEC-13](DECISIONES.md)).
 
 ### Sesión, pagos y datos (P1)
@@ -38,7 +38,7 @@ Backlog vivo del proyecto. Se divide en las prioridades inmediatas y un plan gen
 
 ## Plan general por fases
 
-- **Fase 1 — Seguridad y configuración:** unificar `BASE_URL` en `BuildConfig` (hoy hay cuatro copias en pantallas), restringir `usesCleartextTraffic` con `network_security_config`, excluir DataStore y Room de las copias de seguridad, activar R8 en `release` y limpiar `app/google-services.json` y `app/release.keystore` del historial de git.
+- **Fase 1 — Seguridad y configuración:** unificar `BASE_URL` en `BuildConfig` (hoy hay cuatro copias en pantallas), restringir `usesCleartextTraffic` con `network_security_config`, excluir DataStore y Room de las copias de seguridad, activar R8 en `release` y limpiar `app/google-services.json` del historial de git (el keystore se trata en la prioridad P0 y en DEC-17).
 - **Fase 2 — Calidad y deuda técnica:** unificar `data/repositorio` y `data/repository` retirando el chat V1, dividir pantallas de más de 20 KB en composables modulares y pasar `ignoreFailures` a `false` en Detekt y ktlint.
 - **Fase 3 — Testing:** elevar el umbral de Kover del 7 % al 30 % y después al 50 %, con tests de `MockWebServer` para interceptores y tests de `SyncDiarioWorker`.
 - **Fase 4 — Arquitectura y rendimiento:** dividir `AppModule.kt` por funcionalidad, migrar a rutas tipadas con `@Serializable` en Navigation Compose y añadir una prueba de verificación del grafo de Koin.
