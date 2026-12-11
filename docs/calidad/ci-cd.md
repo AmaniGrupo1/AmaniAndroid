@@ -1,6 +1,6 @@
 # CI/CD y publicación
 
-Esta página documenta los dos flujos de trabajo de **GitHub Actions** definidos en [`.github/workflows/`](https://github.com/AmaniGrupo1/AmaniAndroid/tree/master/.github/workflows): uno de verificación (tests, compilación y Firebase Test Lab) y otro de entrega (documentación y APK firmado).
+Esta página documenta los flujos de trabajo de **GitHub Actions** definidos en [`.github/workflows/`](https://github.com/AmaniGrupo1/AmaniAndroid/tree/master/.github/workflows): uno de verificación (tests, compilación y Firebase Test Lab), otro de entrega (documentación y APK firmado) y una comprobación semanal de enlaces externos.
 
 ## Resumen de pipelines
 
@@ -8,6 +8,7 @@ Esta página documenta los dos flujos de trabajo de **GitHub Actions** definidos
 |---|---|---|---|
 | **CI** | [`ci.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/ci.yml) | `push` y `pull_request` a `master`, `main`, `develop`; `workflow_dispatch` | **`build`**: ejecuta `./gradlew testDebugUnitTest`, compila `assembleDebug` y `assembleDebugAndroidTest` y sube los APK como artefactos (7 días) junto con el informe de tests. **`test-lab`** (necesita `build`, se omite en PR desde forks): lanza un **Robo Test** (5 min) y un **test de instrumentación** (10 min) sobre esos mismos APK en un `panther` (Pixel 7), API 33, locale `es`. |
 | **Entrega** | [`entrega.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/entrega.yml) | `pull_request`, `push` a `master`, etiqueta `v*` y `workflow_dispatch` (con `tag` opcional) | **`docs`**: Dokka + `mkdocs build --strict`, y `mkdocs gh-deploy` en `master`. **`release`** (etiqueta `v*` o `tag` indicado): decodifica `ANDROID_KEYSTORE_BASE64`, compila `assembleRelease` y publica `amani-<version>.apk` en GitHub Releases. |
+| **Enlaces** | [`docs-links.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/docs-links.yml) | Lunes a las 06:17 UTC (`schedule`) y `workflow_dispatch` | **`enlaces`**: `lycheeverse/lychee-action@v2` revisa los enlaces externos de `docs/`, `Readme.md`, `CONTRIBUTING.md`, `CHANGELOG.md` y `DECISIONES.md` (ignora IP locales y la API de Cloud Run). No se ejecuta en pull requests, así que una web ajena caída no impide fusionar; los internos los valida `mkdocs build --strict`. |
 
 **Android SDK en el runner.** `ubuntu-latest` ya incluye el Android SDK. Los workflows solo aceptan las licencias con `sdkmanager --licenses`; el paso `android-actions/setup-android@v3` se retiró porque fallaba (`Failed to find package 'tools'`) antes de compilar.
 

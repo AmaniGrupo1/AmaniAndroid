@@ -5,8 +5,10 @@ Esta página documenta la gestión de autenticación, tráfico de red, almacenam
 ## Autenticación, tokens y almacenamiento local
 
 - **Persistencia del JWT:** [`TokenDataStore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/local/TokenDataStore.kt) guarda el token en DataStore Preferences (`auth_prefs`), mientras que [`TokenHolder`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/local/TokenHolder.kt) mantiene la copia en memoria consumida por [`AuthInterceptor`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/remoto/AuthInterceptor.kt).
-- **Expiración de sesión (HTTP 401):** [`TokenRefreshInterceptor`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/remoto/TokenRefreshInterceptor.kt) intercepta códigos `401` y publica `AuthEvent.Unauthorized` en [`AuthEventChannel`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/local/AuthEventChannel.kt).
+- **Expiración de sesión (HTTP 401):** [`TokenRefreshInterceptor`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/remoto/TokenRefreshInterceptor.kt) intercepta códigos `401` y publica `AuthEvent.Unauthorized` en [`AuthEventChannel`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/local/AuthEventChannel.kt). **Ningún código recoge ese evento**: un 401 no cierra la sesión ni renueva el token.
 - **Enmascaramiento en trazas de navegación:** [`NavGraph.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/presentation/navigation/navGraph/NavGraph.kt) sustituye por `"***"` cualquier argumento de ruta cuyo nombre contenga `password` o `token` antes de registrarlo en `CrashReporter`.
+- **Token sin cifrar y cierre de sesión incompleto:** el JWT se guarda en DataStore en texto plano. `AuthRepository.logout()` (cierra Firebase, borra el token y la sesión) no se llama desde ninguna pantalla: «cerrar sesión» solo navega a `login`, así que el token y la sesión permanecen hasta el siguiente inicio de sesión. Tampoco se vacía la base Room del diario.
+- **No hay inicio de sesión automático:** abrir la app con una sesión guardada no salta la pantalla de bienvenida.
 
 ## Tráfico de red, copias de seguridad y reglas Firebase
 
@@ -16,27 +18,37 @@ Esta página documenta la gestión de autenticación, tráfico de red, almacenam
 
 ## Gestión de secretos y estado de `.gitignore`
 
-En [`.gitignore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.gitignore) se excluyen `local.properties` y `/secrets.properties`, pero la exclusión `# /app/google-services.json` aparece comentada y no existe una regla para `*.keystore` ni `*.jks`:
+[`.gitignore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.gitignore) excluye `local.properties`, `/secrets.properties`, `*.keystore`, `*.jks` y `keystore.properties`:
 
 ```gitignore title=".gitignore"
-# --- Local Configurations ---
 local.properties
 /secrets.properties
-
-# --- Firebase config ---
-# /app/google-services.json
+*.keystore
+*.jks
+keystore.properties
 ```
 
-!!! warning "Archivos sensibles seguidos actualmente por Git"
-    El índice de Git contiene actualmente `app/google-services.json` y `app/release.keystore`. No se incluye ningún valor de estos archivos en la documentación; se recomienda desindexarlos (`git rm --cached`), rotar las claves de firma y descomentar `/app/google-services.json` junto con `*.keystore` en `.gitignore`.
+- **`app/google-services.json` sí está versionado** (su exclusión aparece comentada). Contiene la clave de API de cliente de Firebase, que es un identificador y no un secreto; restríngela en Google Cloud Console por paquete y huella SHA-1. Los workflows lo sustituyen por el secreto `GOOGLE_SERVICES_JSON`.
+- **`app/release.keystore` ya no está versionado**, pero sigue en el historial de git (se añadió en el commit `22aa9a65f`). No se reescribió el historial: trátalo como expuesto y consulta [Rotar secretos](../guias/rotar-secretos.md).
+- No hay ningún otro archivo con aspecto de credencial versionado.
 
 ## Reglas de Firebase del chat
 
 Las reglas desplegadas (`firebase-database-rules.json`, `storage.rules`, `firestore.rules`) solo exigen `auth != null`: cualquier usuario autenticado podría leer o escribir en cualquier sala. Existe una propuesta (`firebase-database-rules.proposed.json`, `storage.rules.proposed`) que limita cada sala a sus dos participantes y liga `idSender` a `auth.uid`. **No está desplegada** y asume que el UID del custom token es el `idUsuario` numérico, algo aún sin confirmar. Detalle en [Auditoría del chat](../funcionalidades/chat/pruebas-y-auditoria.md). Esto no constituye una auditoría de cumplimiento del RGPD.
 
-## Claves de firma
+## Hallazgos de código
 
-El keystore de release dejó de versionarse (`*.keystore` y `*.jks` en `.gitignore`) y la firma solo se configura con credenciales externas (`local.properties` o variables de entorno). El archivo `app/release.keystore` sigue presente en el historial de git: si es el de producción, debe tratarse como expuesto y rotarse. Ver [CI/CD y publicación](ci-cd.md).
+| Hallazgo | Dónde | Detalle |
+|---|---|---|
+| JWT completo en el registro | `AuthRepository.kt` (línea 76) | `Timber.d("Saved token: …")`; solo se imprime en compilaciones de depuración |
+| Prefijo del JWT en el registro | `AuthInterceptor.kt` (línea 27) | Registra 20 caracteres con `Log.d`, sin condicionarlo a depuración: llega a release |
+| Token de FCM en el registro | `AmaniFirebaseMessagingService.kt` (línea 23) | Se escribe completo |
+| Clave publicable de Stripe en stdout | `AmaniApplication.kt` (línea 69) | Es una clave pública, pero aparece en Logcat de cualquier compilación |
+| Diario compartido entre usuarios | `EntradaDiarioEntity`, `AuthRepository.logout()` | La tabla no tiene columna de usuario y el cierre de sesión no la vacía |
+| Rol «psicóloga» inconsistente | `LoginScreen.kt`, `NavGraph.kt` | El login lo envía a la pantalla de paciente; la barra inferior sí lo reconoce |
+| Sin control de acceso por ruta | `NavGraph.kt` | Las 47 rutas se registran para todos los roles; solo se valida `chat/...` |
+
+Las correcciones están priorizadas en el [roadmap](../roadmap.md).
 
 !!! question "Pendiente de confirmar"
     Estos datos dependen del equipo y no se pueden verificar en el repositorio:
@@ -47,4 +59,5 @@ El keystore de release dejó de versionarse (`*.keystore` y `*.jks` en `.gitigno
 ## Siguientes pasos
 
 - Revisa los permisos declarados en [Manifest y permisos](../referencia/manifest-y-permisos.md).
-- Consulta las acciones correctivas priorizadas en [Decisiones y roadmap](../proyecto/limitaciones.md).
+- Consulta las acciones correctivas priorizadas en el [roadmap](../roadmap.md) y las [limitaciones conocidas](../proyecto/limitaciones.md).
+- Rota credenciales con la guía [Rotar secretos](../guias/rotar-secretos.md).

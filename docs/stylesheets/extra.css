@@ -28,7 +28,11 @@
 }
 
 .md-grid { max-width: 74rem; }
-.md-typeset h1 { font-weight: 700; letter-spacing: -0.025em; }
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--md-default-fg-color);
+}
 .md-typeset h2 { font-weight: 650; letter-spacing: -0.015em; margin-top: 2.2em; }
 .md-typeset h3 { font-weight: 600; }
 
@@ -75,6 +79,11 @@
 }
 
 .md-typeset .md-button { border-radius: 0.5rem; font-weight: 600; }
+/* El color primario es casi blanco: el botón secundario usa el acento para tener contraste */
+.md-typeset .md-button:not(.md-button--primary) {
+  color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+}
 .md-typeset .md-button--primary {
   background: var(--md-accent-fg-color);
   border-color: var(--md-accent-fg-color);
@@ -129,6 +138,9 @@
   font-size: 0.82rem;
   margin-top: -0.4rem;
 }
+
+/* Identificadores en la primera columna de las tablas (SENDING, READ…): no partir la palabra */
+.md-typeset table:not([class]) td > code:only-child { white-space: nowrap; }
 
 /* Pasos numerados de tutoriales: más aire y número destacado */
 .md-typeset ol > li { margin-bottom: 0.35rem; }
