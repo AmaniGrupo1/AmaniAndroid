@@ -9,6 +9,10 @@
 .kotlin/
 /.agents/
 /.claude/
+/skills/
+
+# --- MkDocs (salida generada; el CI publica con mkdocs gh-deploy) ---
+/site/
 /.artifacts/
 
 # --- Gradle ---
