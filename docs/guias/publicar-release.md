@@ -1,6 +1,6 @@
 # Publicar una release
 
-Cómo generar y publicar el APK firmado. El flujo lo ejecuta el job `release` de [`entrega.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/entrega.yml) al empujar una etiqueta `v*`. La distribución es solo por APK en GitHub Releases: no hay `.aab`, ni Play Console, ni Fastlane.
+Cómo firmar y publicar el APK. El flujo lo ejecuta el job `release` de [`entrega.yml`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/.github/workflows/entrega.yml) al empujar una etiqueta `v*`. La distribución es solo por APK en GitHub Releases: no hay `.aab`, ni Play Console, ni Fastlane.
 
 ## Antes de etiquetar
 
@@ -16,25 +16,58 @@ git tag v2.5
 git push origin v2.5
 ```
 
-También se puede lanzar el flujo manualmente desde la pestaña *Actions* con el parámetro `tag`, que debe ser una etiqueta ya existente.
+Para relanzar una release que ya existe, abre *Actions → Entrega → Run workflow* y elige la **etiqueta** en «Use workflow from»: el APK se sustituye en el release.
 
 El job:
 
 1. Hace *checkout* de la etiqueta y prepara JDK 17 y la caché de Gradle.
 2. Escribe `app/google-services.json` desde el secreto, sustituyendo el del repositorio.
-3. Decodifica `ANDROID_KEYSTORE_BASE64` en `release.keystore` (en la raíz) y crea `local.properties` con `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEYSTORE_ALIAS`.
-4. Ejecuta `./gradlew assembleRelease`.
+3. Decodifica `ANDROID_KEYSTORE_BASE64` en `release.keystore` (en la raíz) y ejecuta `./gradlew assembleRelease` con `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEYSTORE_ALIAS` como variables de entorno.
+4. Verifica la firma con `apksigner verify --print-certs` y deja la huella SHA-256 en el resumen del job.
 5. Renombra el APK a `amani-<versión>.apk` (la etiqueta `v2.5` produce `amani-2.5.apk`) y lo sube al *release*, creándolo con notas automáticas o reemplazando el archivo si ya existía.
 
-## Cómo se firma
+## Cómo firmar el APK
 
-`app/build.gradle.kts` solo crea el `signingConfig` de release si encuentra el keystore **y** la contraseña **y** el alias (en `local.properties` o en variables de entorno del mismo nombre). La contraseña de la clave es la misma que la del almacén. Sin credenciales, `assembleRelease` produce `app-release-unsigned.apk`; en el flujo, el paso de copiado falla, de modo que **nunca se publica un APK sin firmar** ([DEC-16](../decisiones/dec-16.md)).
+`app/build.gradle.kts` crea el `signingConfig` de release **solo** si encuentra el keystore **y** la contraseña **y** el alias, en `local.properties` o en variables de entorno del mismo nombre. La contraseña de la clave es la misma que la del almacén (con PKCS12 no pueden diferir). Sin credenciales, `assembleRelease` produce `app-release-unsigned.apk`, y el flujo no lo publica ([DEC-16](../decisiones/dec-16.md)).
 
-Para firmar en local, exporta las tres variables `RELEASE_KEYSTORE_*` o escríbelas en `local.properties`, deja el keystore en la raíz del proyecto y ejecuta `./gradlew assembleRelease`. Nunca subas el keystore: `*.keystore` y `*.jks` están en `.gitignore`.
+**1. Crea un keystore nuevo** en tu equipo, nunca en el repositorio, y guárdalo con su contraseña en un gestor de contraseñas. No reutilices el que estuvo versionado: ver [Rotar secretos](rotar-secretos.md).
+
+```bash
+keytool -genkeypair -v -storetype PKCS12 -keystore release.keystore \
+  -alias NUEVO_ALIAS -keyalg RSA -keysize 4096 -validity 10000
+```
+
+**2. Firma en local.** Deja `release.keystore` en la raíz del proyecto, añade a `local.properties` (ignorado por git) las tres líneas siguientes o expórtalas como variables de entorno, y compila:
+
+```properties
+RELEASE_KEYSTORE_FILE=release.keystore
+RELEASE_KEYSTORE_PASSWORD=la-contraseña
+RELEASE_KEYSTORE_ALIAS=NUEVO_ALIAS
+```
+
+```bash
+./gradlew assembleRelease
+apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+`apksigner` está en `build-tools/<versión>/` del Android SDK. La huella SHA-256 que muestra debe coincidir con la de `keytool -list -v -keystore release.keystore`.
+
+**3. Firma en GitHub.** Crea los secretos del repositorio (Ajustes → Secrets and variables → Actions):
+
+| Secreto | Contenido |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 release.keystore` (en macOS: `base64 -i release.keystore`) |
+| `RELEASE_KEYSTORE_PASSWORD` | Contraseña del almacén |
+| `RELEASE_KEYSTORE_ALIAS` | `NUEVO_ALIAS` |
+| `GOOGLE_SERVICES_JSON` | Contenido de `google-services.json` |
+
+Después empuja la etiqueta como se describe en [Publicar](#publicar).
+
+Android no actualiza una app instalada con otra clave de firma: quien tenga una versión firmada con el keystore anterior debe desinstalarla antes de instalar la nueva.
 
 ## Problemas conocidos
 
-- **Los pagos no se inicializan en el APK publicado.** El job reescribe `local.properties` solo con las credenciales de firma y no lee `STRIPE_PUBLISHABLE_KEY` (el flujo de CI de depuración sí la obtiene de Secret Manager), de modo que `BuildConfig.STRIPE_PUBLISHABLE_KEY` queda vacío y la aplicación omite `PaymentConfiguration.init`. Antes de una release con pagos, verifica este punto; está recogido en el [roadmap](../roadmap.md).
+- **Los pagos no se inicializan en el APK publicado.** Ningún paso del job `release` define `STRIPE_PUBLISHABLE_KEY`, de modo que `BuildConfig.STRIPE_PUBLISHABLE_KEY` queda vacío y la aplicación omite `PaymentConfiguration.init`. Antes de una release con pagos, verifica este punto; está recogido en el [roadmap](../roadmap.md).
 - **Sin ofuscación:** `isMinifyEnabled = false` en release.
 - **Keystore histórico expuesto:** si firmas con la clave que estuvo versionada, rótala antes de publicar. Ver [Rotar secretos](rotar-secretos.md).
 

@@ -75,5 +75,5 @@ Por su parte, [`build.gradle.kts`](https://github.com/AmaniGrupo1/AmaniAndroid/b
 
 ## Siguientes pasos
 
-- Consulta [CI/CD y publicación](ci-cd.md) para ver cómo se ejecutan los tests Robo e instrumentados en Firebase Test Lab.
+- Consulta [CI/CD y publicación](ci-cd.md) para ver qué ejecuta el CI; los tests instrumentados solo se compilan allí y se lanzan en local con `./gradlew connectedDebugAndroidTest`.
 - Revisa [Decisiones y roadmap](../proyecto/limitaciones.md) para ver los objetivos de incremento de cobertura.

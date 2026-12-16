@@ -36,7 +36,7 @@ El recorrido de un mensaje, los estados y los listeners están en [Flujo de mens
 
 ## Pruebas
 
-**Qué se ejecuta en CI.** Desde el PR de refuerzo del chat, `ci.yml` ejecuta `testDebugUnitTest` y compila `assembleDebugAndroidTest` en cada pull request; esos tests pasan. Los tests de instrumentación solo se lanzan en Firebase Test Lab si el repositorio define `TEST_LAB_ENABLED=true`, que hoy no está activo.
+**Qué se ejecuta en CI.** Desde el PR de refuerzo del chat, `ci.yml` ejecuta `testDebugUnitTest` y compila `assembleDebugAndroidTest` en cada pull request; esos tests pasan. Los tests de instrumentación se compilan en CI, pero ningún workflow los ejecuta en un dispositivo; lánzalos en local con `./gradlew connectedDebugAndroidTest` (emulador o móvil conectado).
 
 | Archivo | Cubre | Pila |
 |---|---|---|

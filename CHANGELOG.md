@@ -16,10 +16,13 @@ Todos los cambios relevantes del cliente Android de Amani. El formato sigue [Kee
 
 ### Cambiado
 
+- Workflows simplificados (DEC-18): `ci.yml` pasa de 210 a 85 líneas y `entrega.yml` de 156 a 121. El release se lanza solo con etiquetas `v*` (para relanzarlo se ejecuta el workflow sobre la etiqueta), pasa las credenciales de firma por variables de entorno y verifica la firma con `apksigner`.
+- El CI usa siempre el `google-services.json` versionado y ya no lee la clave de Stripe de Secret Manager.
 - El sitio de documentación redirige las URLs antiguas a su nueva ubicación y falla la compilación ante enlaces rotos (`mkdocs build --strict`).
 
 ### Eliminado
 
+- El job de Firebase Test Lab, la autenticación en Google Cloud del CI y el workflow `docs-links.yml` (DEC-18). Los secretos `GCP_SA_KEY` y `GCP_PROJECT_ID` y las variables `TEST_LAB_*` dejan de usarse.
 - La carpeta `site/` (salida de MkDocs) deja de estar versionada.
 
 ## 2026-11

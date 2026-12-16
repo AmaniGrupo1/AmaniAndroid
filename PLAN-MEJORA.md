@@ -33,8 +33,8 @@ Backlog vivo del proyecto. Se divide en las prioridades inmediatas y un plan gen
 
 ### CI y entrega
 
-16. Conceder en Google Cloud los permisos de Test Lab y de Secret Manager a la cuenta de servicio del CI y activar `TEST_LAB_ENABLED` ([DEC-16](DECISIONES.md)).
-17. Migrar de Firebase Test Lab (se retira el 30-09-2027) a Gradle Managed Devices o a la Developer Device Platform.
+16. Inyectar `STRIPE_PUBLISHABLE_KEY` en el job `release` (por ejemplo, desde un secreto del repositorio): hoy el APK publicado sale sin ella.
+17. Opcional: ejecutar los tests instrumentados en CI con Gradle Managed Devices; Firebase Test Lab se retiró del repositorio ([DEC-18](DECISIONES.md)) y Google lo retira el 30-09-2027.
 
 ## Plan general por fases
 

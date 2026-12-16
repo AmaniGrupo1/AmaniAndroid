@@ -61,9 +61,6 @@ Detekt y ktlint
 Kover
 :   Medición de cobertura con umbral mínimo del 7 % (`koverVerifyDebug`).
 
-Robo test
-:   Prueba automática de Firebase Test Lab que explora la app sin guion; solo corre si el repositorio define `TEST_LAB_ENABLED=true`.
-
 APK sin firmar
 :   Resultado de `assembleRelease` cuando no hay keystore ni credenciales; el job `release` de `entrega.yml` firma y publica el APK solo en etiquetas `v*`.
 

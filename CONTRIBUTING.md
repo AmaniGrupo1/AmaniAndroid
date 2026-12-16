@@ -35,7 +35,7 @@ Detekt y ktlint están en modo permisivo (`ignoreFailures = true`); aun así, no
 
 ## Qué comprueba el CI
 
-- **CI** (`.github/workflows/ci.yml`): tests unitarios, `assembleDebug` y `assembleDebugAndroidTest`. Firebase Test Lab solo corre si el repositorio define `TEST_LAB_ENABLED=true`.
+- **CI** (`.github/workflows/ci.yml`): tests unitarios, `assembleDebug` y `assembleDebugAndroidTest`. Los tests de instrumentación se compilan pero no se ejecutan en CI.
 - **Entrega** (`.github/workflows/entrega.yml`): compila la documentación con `mkdocs build --strict` en cada pull request y publica el sitio desde `master`.
 - **CodeQL** y **SonarCloud** analizan el código de cada pull request.
 

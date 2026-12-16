@@ -6,11 +6,10 @@ Qué credenciales usa el proyecto, dónde se leen y cómo sustituirlas. No se mu
 
 | Credencial | Dónde vive | Dónde se lee |
 |---|---|---|
-| `STRIPE_PUBLISHABLE_KEY` | `local.properties` (ignorado por git); en CI de depuración, Secret Manager de Google Cloud | `app/build.gradle.kts` (`BuildConfig`) y `AmaniApplication.kt` |
+| `STRIPE_PUBLISHABLE_KEY` | `local.properties` (ignorado por git); ningún workflow la inyecta | `app/build.gradle.kts` (`BuildConfig`) y `AmaniApplication.kt` |
 | `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEYSTORE_ALIAS` | `local.properties` o variables de entorno | `app/build.gradle.kts` (firma de release) |
 | `ANDROID_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEYSTORE_ALIAS` | Secretos de GitHub Actions | Job `release` de `entrega.yml` |
-| `GOOGLE_SERVICES_JSON` | Secreto de GitHub Actions | `entrega.yml` (obligatorio) y `ci.yml` (opcional) |
-| `GCP_SA_KEY`, `GCP_PROJECT_ID` | Secretos de GitHub Actions | `ci.yml` (Secret Manager y Test Lab) |
+| `GOOGLE_SERVICES_JSON` | Secreto de GitHub Actions | Job `release` de `entrega.yml` (obligatorio); el CI usa el archivo versionado |
 | `GITHUB_TOKEN` | Automático | Publicación del *release* |
 | `SONAR_HOST_URL`, `SONAR_TOKEN` | Variables de entorno | `build.gradle.kts` raíz |
 | JWT del backend y token personalizado de Firebase | DataStore del dispositivo (`jwt_token`, en texto plano) | `AuthInterceptor` y `AuthRepository` |
@@ -20,7 +19,7 @@ Los secretos del propio backend (clave de firma del JWT, clave secreta de Stripe
 ## Estado del repositorio
 
 - `app/release.keystore` **ya no está versionado**, pero **sigue en el historial de git** (se añadió el 26 de mayo de 2026 en `22aa9a65f`) y el repositorio es público. Trátalo como expuesto hasta rotar la clave. La purga del historial y la rotación están propuestas en [DEC-17](../decisiones/dec-17.md); esta página no afirma que ya se hayan hecho.
-- `app/google-services.json` **sí está versionado** y contiene la clave de API de cliente de Firebase, que es un identificador y no un secreto. Restríngela en Google Cloud Console por paquete y huella SHA-1. Los workflows lo sustituyen por el secreto `GOOGLE_SERVICES_JSON`; `ci.yml` usa el del repositorio si no hay secreto.
+- `app/google-services.json` **sí está versionado** y contiene la clave de API de cliente de Firebase, que es un identificador y no un secreto. Restríngela en Google Cloud Console por paquete y huella SHA-1. El job `release` lo sustituye por el secreto `GOOGLE_SERVICES_JSON`; el CI usa el versionado.
 - No hay ningún otro fichero con aspecto de credencial versionado (`.env`, `.pem`, `local.properties`, `keystore.properties`). El job `build` de `ci.yml` falla si se versiona un `*.keystore`, `*.jks`, `*.p12` o `*.pfx`.
 
 ## Rotar el keystore de release
@@ -60,15 +59,14 @@ git clone --mirror https://github.com/AmaniGrupo1/AmaniAndroid.git verif.git && 
 git rev-list --branches --tags --objects | grep -E 'release\.keystore|81efa392c'   # debe salir vacío
 ```
 
-## Rotar la cuenta de servicio de Google Cloud
+## Retirar la cuenta de servicio de Google Cloud
 
-1. Crea una clave nueva para la cuenta de servicio y sustituye `GCP_SA_KEY`; después elimina la antigua.
-2. Para leer la clave de Stripe, la cuenta necesita el rol *Secret Manager Secret Accessor*; para Test Lab, los permisos descritos en [CI/CD y publicación](../calidad/ci-cd.md). Sin ellos, el paso de Stripe solo avisa y la compilación continúa con la clave vacía.
+Desde [DEC-18](../decisiones/dec-18.md) ningún workflow usa `GCP_SA_KEY` ni `GCP_PROJECT_ID` (se retiraron Firebase Test Lab y la lectura de Stripe en Secret Manager). Borra ambos secretos del repositorio y las variables `TEST_LAB_ENABLED` y `TEST_LAB_RESULTS_BUCKET`, y desactiva o elimina la clave de la cuenta de servicio en Google Cloud para que no quede una credencial de larga duración sin uso.
 
 ## Otras credenciales
 
-- **Clave publicable de Stripe:** cámbiala en Secret Manager y en `local.properties`. Aparece impresa en `println` al arrancar la app (`AmaniApplication.kt`), por lo que llega al registro del dispositivo.
-- **`GOOGLE_SERVICES_JSON`:** descarga un archivo nuevo desde la consola de Firebase, actualiza el secreto y **también** el archivo versionado, que es el alternativo del CI.
+- **Clave publicable de Stripe:** cámbiala en `local.properties` (y en Secret Manager, si la sigues guardando allí). Aparece impresa en `println` al arrancar la app (`AmaniApplication.kt`), por lo que llega al registro del dispositivo.
+- **`GOOGLE_SERVICES_JSON`:** descarga un archivo nuevo desde la consola de Firebase, actualiza el secreto y **también** el archivo versionado, que usa el CI.
 
 ## Fugas en el código que conviene corregir
 

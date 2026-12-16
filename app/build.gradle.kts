@@ -26,7 +26,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Stripe publishable key: leída de local.properties (inyectada por CI desde GCP Secret Manager)
+        // Stripe publishable key: leída de local.properties (ningún workflow la inyecta todavía)
         val localProperties = Properties().apply {
             val f = rootProject.file("local.properties")
             if (f.exists()) load(f.inputStream())
@@ -57,9 +57,9 @@ android {
     ndkVersion = "26.1.10909125"
 
     // Firma de release. Siguiendo la guía de Android Developers («Sign your app»), las claves y
-    // contraseñas no viven en el control de versiones: se leen de local.properties (que escribe el
-    // job `release` de entrega.yml) o de variables de entorno, y el keystore se busca primero en la
-    // raíz del proyecto. Si faltan credenciales (CI de PR, CodeQL, builds locales) no se crea el
+    // contraseñas no viven en el control de versiones: se leen de local.properties o de variables
+    // de entorno (las que pasa el job `release` de entrega.yml), y el keystore se busca primero en
+    // la raíz del proyecto. Si faltan credenciales (CI de PR, CodeQL, builds locales) no se crea el
     // signingConfig y `assembleRelease` genera un APK sin firmar en lugar de fallar en
     // validateSigningRelease.
     val signingProperties = Properties().apply {

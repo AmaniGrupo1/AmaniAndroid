@@ -34,8 +34,11 @@ Respuestas breves a las dudas que más se repiten al empezar. Cada una enlaza co
 
 ## CI y documentación
 
-??? question "¿Por qué Firebase Test Lab no se ejecuta en mi pull request?"
-    El job solo corre si el repositorio define la variable `TEST_LAB_ENABLED=true` y la cuenta de servicio de Google Cloud tiene permisos. Ver [CI/CD y publicación](../calidad/ci-cd.md).
+??? question "¿Cómo firmo el APK de release?"
+    Con un keystore propio: en local, deja `release.keystore` en la raíz, define `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEYSTORE_ALIAS` y ejecuta `./gradlew assembleRelease`; en GitHub, crea los secretos y empuja una etiqueta `v*`. Pasos completos en [Publicar una release](../guias/publicar-release.md).
+
+??? question "¿Se ejecutan los tests de instrumentación en CI?"
+    No: el CI los compila (`assembleDebugAndroidTest`) pero no los lanza en un dispositivo. Ejecútalos en local con `./gradlew connectedDebugAndroidTest`. Ver [CI/CD y publicación](../calidad/ci-cd.md).
 
 ??? question "¿Dónde edito las decisiones, el changelog y el roadmap?"
     En la raíz del repositorio (`DECISIONES.md`, `CHANGELOG.md`, `PLAN-MEJORA.md`). El sitio genera sus páginas en cada compilación. Ver [Contribuir a la documentación](../proyecto/contribuir-documentacion.md).

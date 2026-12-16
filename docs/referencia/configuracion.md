@@ -47,13 +47,12 @@ release {
 
 | Nombre de propiedad / secreto | Dónde se lee | Propósito |
 |---|---|---|
-| `app/google-services.json` (`GOOGLE_SERVICES_JSON` en CI) | Plugin `com.google.gms.google-services` | Configuración del proyecto Firebase para `:app`. |
+| `app/google-services.json` (el secreto `GOOGLE_SERVICES_JSON` lo sustituye solo en el job `release`) | Plugin `com.google.gms.google-services` | Configuración del proyecto Firebase para `:app`. |
 | `STRIPE_PUBLISHABLE_KEY` | `local.properties` → `BuildConfig.STRIPE_PUBLISHABLE_KEY` | Inicializa `PaymentConfiguration.init()` en [`AmaniApplication.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/AmaniApplication.kt). En CI se obtiene de Google Cloud Secret Manager. |
 | `RELEASE_KEYSTORE_FILE` | `local.properties` o variable de entorno (por defecto `release.keystore` en la raíz) | Archivo de almacén de claves para firmar `release` (en CI se decodifica desde `ANDROID_KEYSTORE_BASE64`). |
 | `RELEASE_KEYSTORE_PASSWORD` | `local.properties`, variable de entorno o GitHub Secrets | Contraseña del keystore (`storePassword`) y de la clave (`keyPassword`). |
 | `RELEASE_KEYSTORE_ALIAS` | `local.properties`, variable de entorno o GitHub Secrets | Alias de la clave de firma (`keyAlias`). |
 | `SONAR_HOST_URL` y `SONAR_TOKEN` | Variables de entorno en [`build.gradle.kts`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/build.gradle.kts) | Servidor y token de autenticación para el análisis con SonarQube. |
-| `GCP_SA_KEY` y `GCP_PROJECT_ID` | GitHub Secrets en workflows CI | Autenticación frente a Google Cloud (Secret Manager y Firebase Test Lab). |
 
 !!! warning "Seguridad de archivos de configuración"
     Nunca publiques el contenido de `local.properties`, `google-services.json` ni `release.keystore`. Consulta [Seguridad y privacidad](../calidad/seguridad-y-privacidad.md) para revisar las advertencias sobre archivos seguidos por Git.
