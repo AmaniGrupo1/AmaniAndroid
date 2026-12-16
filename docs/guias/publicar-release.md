@@ -4,7 +4,7 @@ Cómo firmar y publicar el APK. El flujo lo ejecuta el job `release` de [`entreg
 
 ## Antes de etiquetar
 
-1. **Sube la versión** a mano en `app/build.gradle.kts` (`defaultConfig`): `versionCode` (hoy `6`) y `versionName` (hoy `"2.4"`). Nada vincula la etiqueta de git con estos valores, así que mantenlos coherentes con ella.
+1. **Fija la versión** a mano en `app/build.gradle.kts` (`defaultConfig`). Hoy es `versionName = "0.1.0"` y `versionCode = 6`: la primera release (`v0.1.0`) no necesita cambiarlos. En las siguientes, sube `versionCode` en 1 y pon en `versionName` la etiqueta sin la `v` (`0.1.1` para correcciones, `0.2.0` para funcionalidades, `1.0.0` cuando la app sea estable, según [SemVer](https://semver.org/lang/es/)). Nada vincula la etiqueta de git con estos valores, así que mantenlos coherentes con ella ([DEC-19](../decisiones/dec-19.md)).
 2. **Actualiza el [registro de cambios](../changelog.md):** mueve «Sin publicar» a una sección con la versión y la fecha.
 3. **Comprueba el CI** de `master`: tests unitarios, `assembleDebug` y documentación en verde.
 4. **Confirma los secretos del repositorio** (solo nombres): `GOOGLE_SERVICES_JSON`, `ANDROID_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEYSTORE_ALIAS`. Si falta alguno, el job falla con un mensaje explícito.
@@ -12,8 +12,8 @@ Cómo firmar y publicar el APK. El flujo lo ejecuta el job `release` de [`entreg
 ## Publicar
 
 ```bash
-git tag v2.5
-git push origin v2.5
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 Para relanzar una release que ya existe, abre *Actions → Entrega → Run workflow* y elige la **etiqueta** en «Use workflow from»: el APK se sustituye en el release.
@@ -24,7 +24,7 @@ El job:
 2. Escribe `app/google-services.json` desde el secreto, sustituyendo el del repositorio.
 3. Decodifica `ANDROID_KEYSTORE_BASE64` en `release.keystore` (en la raíz) y ejecuta `./gradlew assembleRelease` con `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEYSTORE_ALIAS` como variables de entorno.
 4. Verifica la firma con `apksigner verify --print-certs` y deja la huella SHA-256 en el resumen del job.
-5. Renombra el APK a `amani-<versión>.apk` (la etiqueta `v2.5` produce `amani-2.5.apk`) y lo sube al *release*, creándolo con notas automáticas o reemplazando el archivo si ya existía.
+5. Renombra el APK a `amani-<versión>.apk` (la etiqueta `v0.1.0` produce `amani-0.1.0.apk`) y lo sube al *release*, creándolo con notas automáticas o reemplazando el archivo si ya existía.
 
 ## Cómo firmar el APK
 

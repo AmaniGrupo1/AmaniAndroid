@@ -2,7 +2,7 @@
 
 Todos los cambios relevantes del cliente Android de Amani. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-> **Alcance de este registro.** La versión de la app en `app/build.gradle.kts` es **2.4** (`versionCode = 6`), pero el repositorio **no usa etiquetas git de versión** todavía, así que las entradas se agrupan por mes. Se han reconstruido a partir del historial de git disponible, que empieza el 8 de mayo de 2026. Al publicar una release con una etiqueta `v*` (ver [Publicar una release](docs/guias/publicar-release.md)), mueve la sección «Sin publicar» a una versión con su fecha.
+> **Alcance de este registro.** La versión de la app en `app/build.gradle.kts` es **0.1.0** (`versionCode = 6`) y el repositorio **no tiene etiquetas git de versión** todavía (la primera será `v0.1.0`), así que las entradas se agrupan por mes. Se han reconstruido a partir del historial de git disponible, que empieza el 8 de mayo de 2026. Al publicar una release con una etiqueta `v*` (ver [Publicar una release](docs/guias/publicar-release.md)), mueve la sección «Sin publicar» a una versión con su fecha.
 
 ## [Sin publicar]
 
@@ -16,6 +16,7 @@ Todos los cambios relevantes del cliente Android de Amani. El formato sigue [Kee
 
 ### Cambiado
 
+- La numeración de versiones se reinicia en `0.1.0` (`versionName`; antes `2.4`, que nunca se publicó con etiqueta). `versionCode` se queda en 6 porque Android solo admite que suba (DEC-19).
 - Workflows simplificados (DEC-18): `ci.yml` pasa de 210 a 85 líneas y `entrega.yml` de 156 a 121. El release se lanza solo con etiquetas `v*` (para relanzarlo se ejecuta el workflow sobre la etiqueta), pasa las credenciales de firma por variables de entorno y verifica la firma con `apksigner`.
 - El CI usa siempre el `google-services.json` versionado y ya no lee la clave de Stripe de Secret Manager.
 - El sitio de documentación redirige las URLs antiguas a su nueva ubicación y falla la compilación ante enlaces rotos (`mkdocs build --strict`).

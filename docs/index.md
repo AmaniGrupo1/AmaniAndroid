@@ -11,7 +11,7 @@ hide:
 
 # Documentación del cliente Android
 
-Cliente Android nativo (`v2.4`) para consultas psicológicas, agenda, diario emocional y chat entre pacientes, psicólogos y administración.
+Cliente Android nativo (`v0.1.0`) para consultas psicológicas, agenda, diario emocional y chat entre pacientes, psicólogos y administración.
 
 [Empezar :material-arrow-right:](empezar/puesta-en-marcha.md){ .md-button .md-button--primary }
 [Ver en GitHub :fontawesome-brands-github:](https://github.com/AmaniGrupo1/AmaniAndroid){ .md-button }
@@ -87,7 +87,7 @@ Documentación del módulo `:app` (`org.ies.tierno.applicationamani`). Las versi
 
 | Dato | Valor | Dónde se verifica |
 |---|---|---|
-| Versión de la app | `2.4` (`versionCode 6`) | `app/build.gradle.kts` |
+| Versión de la app | `0.1.0` (`versionCode 6`) | `app/build.gradle.kts` |
 | Rutas de navegación | 47 | `Screens.kt` y `NavGraph.kt` |
 | Casos de uso | 37 | `domain/usecases/` |
 | ViewModels | 38 (incluye `BaseViewModel`) | `presentation/viewmodels/` y `core/viewmodel/` |
