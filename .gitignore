@@ -40,6 +40,8 @@ Thumbs.db
 *.gz
 venv/
 *.py
+# El generador de páginas de la documentación sí se versiona
+!scripts/docs/*.py
 /tatus
 /screens_list.txt
 /navgraph_list.txt
@@ -56,6 +58,3 @@ venv/
 
 # --- Firebase config ---
 # /app/google-services.json
-
-# --- Salida de MkDocs ---
-/site/
