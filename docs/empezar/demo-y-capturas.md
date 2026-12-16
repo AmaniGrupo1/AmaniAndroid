@@ -6,13 +6,6 @@ Esta página registra el estado de las capturas de interfaz y demostraciones vis
 
 El wordmark oficial está en `docs/assets/logo.png` (fondo transparente a partir de `app/src/main/res/drawable/logo.png`). El favicon y el icono de cabecera usan `docs/assets/favicon.png` (flor y mano del mismo archivo). El repositorio no incluye aún capturas ni vídeos de pantallas. Cuando se generen con cuentas ficticias, se almacenarán en `docs/assets/` con estos nombres:
 
-<!-- TODO: captura de pantalla de bienvenida e inicio de sesión (docs/assets/login-screen.webp) -->
-<!-- TODO: captura de panel principal de paciente y reserva de citas (docs/assets/paciente-home-citas.webp) -->
-<!-- TODO: captura de diario emocional y estado de sincronización (docs/assets/diario-emocional.webp) -->
-<!-- TODO: captura de chat en tiempo real con burbujas de audio e imagen (docs/assets/chat-screen-v2.webp) -->
-<!-- TODO: captura de agenda del psicólogo y estadísticas con gráficas Vico (docs/assets/psicologo-agenda-estadisticas.webp) -->
-<!-- TODO: captura de panel de administración y gestión de roles (docs/assets/admin-home-roles.webp) -->
-
 | Rol / Flujo | Composable en código | Archivo sugerido |
 |---|---|---|
 | **Inicio de sesión** | [`LoginScreen.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/presentation/ui/screen/LoginScreen.kt) | `docs/assets/login-screen.webp` |
@@ -32,12 +25,18 @@ El wordmark oficial está en `docs/assets/logo.png` (fondo transparente a partir
 
 Para explorar la interfaz de forma interactiva, compila e instala el APK de depuración siguiendo [Puesta en marcha](puesta-en-marcha.md). También puedes inspeccionar los composables mediante las funciones `@Preview` configuradas con [`AppTheme`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/ui/theme/Theme.kt) en Android Studio.
 
-<!-- TODO: confirmar enlace a vídeo de demostración si el equipo graba un recorrido con cuentas ficticias -->
+!!! question "Pendiente de confirmar"
+    Estas imágenes no existen todavía; las genera el equipo con una cuenta ficticia en un dispositivo o emulador (no se publican capturas inventadas):
+
+    - `docs/assets/login-screen.webp`: bienvenida e inicio de sesión.
+    - `docs/assets/paciente-home-citas.webp`: panel principal del paciente y reserva de citas.
+    - `docs/assets/diario-emocional.webp`: diario emocional y estado de sincronización.
+    - `docs/assets/chat-screen-v2.webp`: chat en tiempo real con burbujas de audio e imagen.
+    - `docs/assets/psicologo-agenda-estadisticas.webp`: agenda del psicólogo y estadísticas con gráficas Vico.
+    - `docs/assets/admin-home-roles.webp`: panel de administración y gestión de roles.
+    - Enlace a un vídeo de demostración, si el equipo graba un recorrido con cuentas ficticias.
 
 ## Siguientes pasos
 
-- Consulta la [Capa UI](capa-ui.md) para ver cómo están construidas las pantallas y el tema Material 3.
-- Revisa [Navegación](navegacion.md) para conocer todas las rutas entre pantallas.
-
-*[APK]: Android Package Kit
-*[UI]: User Interface (Interfaz de usuario)
+- Consulta la [Capa UI](../arquitectura/capa-ui.md) para ver cómo están construidas las pantallas y el tema Material 3.
+- Revisa [Navegación](../arquitectura/navegacion.md) para conocer todas las rutas entre pantallas.

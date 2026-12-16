@@ -1,16 +1,24 @@
 # 🧠 Amani — Aplicación de Gestión de Consultas Psicológicas
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-24+-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Android-7.1+-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
   <img src="https://img.shields.io/badge/Jetpack_Compose-Material3-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" />
-  <img src="https://img.shields.io/badge/Gradle-9.3.1-02303A?style=for-the-badge&logo=gradle&logoColor=white" />
+  <img src="https://img.shields.io/badge/Gradle-9.6.0-02303A?style=for-the-badge&logo=gradle&logoColor=white" />
   <img src="https://img.shields.io/badge/Licencia-Educativa-orange?style=for-the-badge" />
 </p>
 
 <p align="center">
   <strong>Amani</strong> es una aplicación Android nativa para la gestión integral de consultas psicológicas.<br/>
   Conecta a <strong>administradores</strong>, <strong>psicólogos</strong> y <strong>pacientes</strong> a través de una interfaz moderna construida con Jetpack Compose y un backend REST.
+</p>
+
+<p align="center">
+  📚 <strong><a href="https://amanigrupo1.github.io/AmaniAndroid/">Documentación completa</a></strong> ·
+  <a href="https://amanigrupo1.github.io/AmaniAndroid/empezar/puesta-en-marcha/">Puesta en marcha</a> ·
+  <a href="https://amanigrupo1.github.io/AmaniAndroid/decisiones/">Decisiones</a> ·
+  <a href="CHANGELOG.md">Cambios</a> ·
+  <a href="CONTRIBUTING.md">Contribuir</a>
 </p>
 
 ---
@@ -87,16 +95,16 @@ UI (Compose) ──► ViewModel ──► UseCase ──► Repository ──�
 | Categoría | Tecnología | Versión |
 |---|---|---|
 | **Lenguaje** | Kotlin | 2.2.10 |
-| **UI** | Jetpack Compose + Material 3 | BOM 2024.09.00 |
-| **Navegación** | Navigation Compose | 2.9.6 |
+| **UI** | Jetpack Compose + Material 3 | BOM 2026.04.01 |
+| **Navegación** | Navigation Compose | 2.9.7 |
 | **Networking** | Retrofit + OkHttp + Gson | 3.0.0 |
 | **Inyección de dependencias** | Koin | 4.1.1 |
 | **Persistencia local** | DataStore Preferences | 1.2.1 |
 | **Coroutines** | Kotlinx Coroutines | 1.10.2 |
-| **Build system** | Gradle (Kotlin DSL) | 9.3.1 |
-| **Android Gradle Plugin** | AGP | 9.0.1 |
-| **Min SDK** | Android 7.0 | API 24 |
-| **Target SDK** | Android 14 | API 34 |
+| **Build system** | Gradle (Kotlin DSL) | 9.6.0 |
+| **Android Gradle Plugin** | AGP | 9.4.1 |
+| **Min SDK** | Android 7.1 | API 25 |
+| **Target SDK** | Android 16 | API 36 |
 | **Compile SDK** | — | API 36 |
 
 ---
@@ -109,7 +117,7 @@ Antes de comenzar, asegúrate de tener instalado:
 - ✅ **JDK 11** o superior
 - ✅ **Android SDK** con API 36
 - ✅ **Backend REST** (Spring Boot) corriendo en `http://localhost:8080`
-- ✅ **Emulador** Android o dispositivo físico con API 24+
+- ✅ **Emulador** Android o dispositivo físico con API 25+
 
 ---
 
@@ -227,7 +235,7 @@ Si usas un **dispositivo físico**, edita `app/.../di/RetrofitModule.kt`:
 
 ## 🧭 Navegación
 
-La app gestiona **16 rutas** con Navigation Compose. El flujo de login redirige según el rol recibido en el `LoginResponseDTO`:
+La app gestiona **47 rutas** con Navigation Compose (consulta [Navegación](https://amanigrupo1.github.io/AmaniAndroid/arquitectura/navegacion/) para el listado vigente). El flujo de login redirige según el rol recibido en el `LoginResponseDTO`:
 
 ```
 Login ──► rol →
@@ -286,22 +294,27 @@ principal (inicio)
 - [x] Autenticación JWT con persistencia local
 - [x] Panel de administración completo
 - [x] Registro de paciente con consentimiento informado
-- [x] Cuestionarios psicológicos (crear y responder)
+- [x] Cuestionarios psicológicos (crear preguntas desde administración; la interfaz para responderlas está pendiente)
 - [x] Asignación de pacientes a psicólogos
-- [x] Dar de baja pacientes
+- [x] Dar de baja pacientes y psicólogos
 - [x] Listado de psicólogos desde admin
 - [x] Registro de administradores desde admin
+- [x] Vista del psicólogo: pacientes asignados, agenda y estadísticas
+- [x] Gestión de horarios del psicólogo
+- [x] Citas con pago Stripe, videollamada Jitsi y añadido al calendario del dispositivo
+- [x] Notificaciones locales de recordatorio de cita
+- [x] Chat entre paciente y psicólogo (texto, imágenes y notas de voz)
+- [x] Diario del paciente con sincronización sin conexión
+- [x] Tests unitarios (más de 400 pruebas en `app/src/test`)
 
 #### 🚧 En desarrollo / Planificado
 
-- [ ] Vista completa del psicólogo (pacientes asignados, citas)
-- [ ] Gestión de horarios del psicólogo
-- [ ] Notificaciones push locales
-- [ ] Integración con calendario del sistema
-- [ ] Chat entre paciente y psicólogo
-- [ ] Diario del paciente
+- [ ] Notificaciones push del chat (falta registrar el token FCM)
+- [ ] Reglas de Firebase por sala (hay una propuesta sin desplegar)
 - [ ] Ajustes de perfil con persistencia en backend
-- [ ] Tests unitarios y de integración
+- [ ] Tests de integración
+
+Consulta el [roadmap](https://amanigrupo1.github.io/AmaniAndroid/roadmap/) para el detalle y las prioridades.
 
 ---
 

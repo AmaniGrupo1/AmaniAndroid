@@ -71,8 +71,5 @@ val viewModel: ChatViewModelV2 = koinViewModel(
 
 ## Siguientes pasos
 
-- Consulta [Capa de datos](referencia/datos-y-persistencia.md) para ver cómo se configuran Room, DataStore y los repositorios inyectados.
-- Revisa [Manifest y permisos](manifest-y-permisos.md) para ver la configuración de `AmaniApplication` y `InitializationProvider`.
-
-*[DI]: Dependency Injection (Inyección de dependencias)
-*[API]: Application Programming Interface
+- Consulta [Capa de datos](datos-y-persistencia.md) para ver cómo se configuran Room, DataStore y los repositorios inyectados.
+- Revisa [Manifest y permisos](../referencia/manifest-y-permisos.md) para ver la configuración de `AmaniApplication` y `InitializationProvider`.

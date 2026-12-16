@@ -9,8 +9,6 @@ Esta guía explica cómo preparar el entorno de desarrollo, configurar los archi
 - **Android NDK:** versión `26.1.10909125` con filtros ABI `arm64-v8a`, `armeabi-v7a`, `x86` y `x86_64`.
 - **Android Studio:** distribución compatible con Android Gradle Plugin `9.4.1` o uso directo del wrapper `./gradlew`.
 
-<!-- TODO: confirmar versión mínima recomendada de Android Studio por el equipo -->
-
 ## Archivos de configuración y secretos locales
 
 Antes de compilar o probar integraciones, revisa los dos archivos leídos por el sistema de build:
@@ -31,8 +29,6 @@ buildConfigField(
     "\"${localProperties.getProperty("STRIPE_PUBLISHABLE_KEY", "")}\""
 )
 ```
-
-<!-- TODO: confirmar el canal interno del equipo para solicitar app/google-services.json de desarrollo y STRIPE_PUBLISHABLE_KEY de test -->
 
 ## Clonar y compilar
 
@@ -72,7 +68,7 @@ buildConfigField(
     ./gradlew qualityCheck # (2)!
     ```
 
-    1. Ejecuta las 84 clases de test unitario en la JVM local.
+    1. Ejecuta los tests unitarios de la JVM local (86 archivos en `app/src/test`).
     2. Ejecuta `testDebugUnitTest`, `detekt`, `ktlintCheck`, `lintDebug` y `koverHtmlReportDebug`.
 
 === "Windows"
@@ -88,19 +84,15 @@ buildConfigField(
 !!! warning "URL del backend REST en `RetrofitModule.kt`"
     En [`di/RetrofitModule.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/di/RetrofitModule.kt), el cliente apunta por defecto al servicio Cloud Run (`https://amani-api-560473593904.europe-west1.run.app/`), mientras que `.baseUrl("http://10.0.2.2:8080/")` está comentada.
 
-<!-- TODO: confirmar cuentas ficticias de prueba para los roles paciente, psicologo y admin en el entorno de desarrollo -->
+!!! question "Pendiente de confirmar"
+    Estos datos dependen del equipo y no se pueden verificar en el repositorio:
+
+    - Versión mínima recomendada de Android Studio por el equipo.
+    - El canal interno del equipo para solicitar la `STRIPE_PUBLISHABLE_KEY` de pruebas.
+    - Cuentas ficticias de prueba para los roles paciente, psicólogo y administración en el entorno de desarrollo.
 
 ## Siguientes pasos
 
 - Revisa las vistas previstas en [Demo y capturas](demo-y-capturas.md).
-- Consulta [Build y configuración](referencia/configuracion.md) para ver el detalle de `buildTypes`, empaquetado y firma.
-- Explora la [Arquitectura](arquitectura.md) para entender cómo se conectan las capas.
-
-*[JDK]: Java Development Kit
-*[SDK]: Software Development Kit
-*[NDK]: Native Development Kit
-*[ABI]: Application Binary Interface
-*[APK]: Android Package Kit
-*[JVM]: Java Virtual Machine
-*[CI]: Continuous Integration (Integración continua)
-*[REST]: Representational State Transfer
+- Consulta [Build y configuración](../referencia/configuracion.md) para ver el detalle de `buildTypes`, empaquetado y firma.
+- Explora la [Arquitectura](../arquitectura/index.md) para entender cómo se conectan las capas.

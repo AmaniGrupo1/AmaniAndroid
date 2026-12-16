@@ -4,9 +4,7 @@ Amani Psicología es una aplicación Android orientada a la gestión de consulta
 
 ## Colaborar
 
-Las contribuciones se gestionan mediante pull requests e incidencias en el repositorio de GitHub. Existen plantillas de issue en `.github/ISSUE_TEMPLATE/` enfocadas en el módulo de chat entre psicólogo y paciente, aunque no se incluye un archivo `CONTRIBUTING.md` general.
-
-<!-- TODO: confirmar guía de contribución general, ramas objetivo y convención de commits -->
+Las contribuciones se gestionan mediante pull requests e incidencias en el repositorio de GitHub. Existen plantillas de issue en `.github/ISSUE_TEMPLATE/` enfocadas en el módulo de chat entre psicólogo y paciente. Las normas para proponer cambios están en [Contribuir al código](contribuir.md).
 
 ## Contacto y licencia
 
@@ -16,12 +14,14 @@ Las contribuciones se gestionan mediante pull requests e incidencias en el repos
 !!! note "Uso y redistribución"
     Mientras no se incorpore un archivo `LICENSE` explícito en la raíz del repositorio, confirma con el equipo autor los permisos aplicables antes de reutilizar o redistribuir el código.
 
-<!-- TODO: confirmar la licencia aplicable antes de reutilizar o redistribuir el proyecto -->
+!!! question "Pendiente de confirmar"
+    Estos datos dependen del equipo y no se pueden verificar en el repositorio:
+
+    - Convención oficial de ramas y de mensajes de commit (ver [Contribuir al código](contribuir.md)).
+    - La licencia aplicable antes de reutilizar o redistribuir el proyecto.
 
 ## Siguientes pasos
 
-- Consulta la [Arquitectura](arquitectura.md) para conocer el diseño técnico del cliente.
-- Revisa [Limitaciones y roadmap](limitaciones-y-roadmap.md) para ver los puntos abiertos del proyecto.
+- Consulta la [Arquitectura](../arquitectura/index.md) para conocer el diseño técnico del cliente.
+- Revisa las [limitaciones conocidas](limitaciones.md) y el [roadmap](../roadmap.md) para ver los puntos abiertos del proyecto.
 - Sigue [Contribuir a la documentación](contribuir-documentacion.md) para mantener y validar este sitio.
-
-*[IES]: Instituto de Educación Secundaria

@@ -5,8 +5,6 @@ Esta página documenta las **16 interfaces Retrofit** declaradas en [`app/src/ma
 !!! note "URL base y contrato del servidor"
     La URL base activa en [`RetrofitModule.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/di/RetrofitModule.kt) es `https://amani-api-560473593904.europe-west1.run.app/`. Las rutas se listan tal como figuran en las anotaciones `@GET`, `@POST`, `@PUT`, `@PATCH` y `@DELETE` del cliente.
 
-<!-- TODO: confirmar y enlazar la especificación OpenAPI/Swagger del backend REST cuando esté publicada -->
-
 ## Autenticación y usuarios (`AuthApi.kt`)
 
 Fuente: [`AuthApi.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/remoto/AuthApi.kt).
@@ -123,11 +121,12 @@ Fuente: [`DiarioApi.kt`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master
 !!! tip "Solicitudes `Multipart`"
     Tanto `api/rag/upload` en `CopilotoAi.kt` como los endpoints `.../foto` en `ProfileApi.kt` están anotados con `@Multipart` para enviar archivos mediante `MultipartBody.Part`.
 
+!!! question "Pendiente de confirmar"
+    Estos datos dependen del equipo y no se pueden verificar en el repositorio:
+
+    - Y enlazar la especificación OpenAPI/Swagger del backend REST cuando esté publicada.
+
 ## Siguientes pasos
 
-- Consulta [Capa de datos](datos-y-persistencia.md) para ver cómo los repositorios e interceptores procesan estas llamadas.
+- Consulta [Capa de datos](../arquitectura/datos-y-persistencia.md) para ver cómo los repositorios e interceptores procesan estas llamadas.
 - Revisa [Referencia Kotlin](kotlin.md) para navegar por la documentación KDoc generada con Dokka.
-
-*[API]: Application Programming Interface
-*[REST]: Representational State Transfer
-*[URL]: Uniform Resource Locator

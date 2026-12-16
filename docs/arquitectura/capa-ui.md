@@ -74,8 +74,4 @@ sealed class PaymentUiState {
 ## Siguientes pasos
 
 - Revisa [Navegación](navegacion.md) para ver cómo se conectan las pantallas en `NavGraph`.
-- Consulta [Decisiones y roadmap](limitaciones-y-roadmap.md) para ver el listado de pantallas huérfanas (`DEC-07`) y criterios de accesibilidad (`DEC-01` a `DEC-09`).
-
-*[UI]: User Interface (Interfaz de usuario)
-*[WCAG]: Web Content Accessibility Guidelines
-*[PDF]: Portable Document Format
+- Consulta [Decisiones y roadmap](../proyecto/limitaciones.md) para ver el listado de pantallas huérfanas (`DEC-07`) y criterios de accesibilidad (`DEC-01` a `DEC-09`).

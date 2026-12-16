@@ -2,18 +2,14 @@ name: Entrega
 
 # Documentación (Dokka + MkDocs) y publicación del APK firmado.
 #  - Pull request o push a master: valida la documentación (y la publica en GitHub Pages en master).
-#  - Etiqueta v*: compila y publica el APK firmado en GitHub Releases.
+#  - Etiqueta v*: compila, firma y publica el APK en GitHub Releases. Para relanzarla a mano, ejecuta
+#    el workflow eligiendo la etiqueta en «Use workflow from».
 on:
   pull_request:
   push:
     branches: [master]
     tags: ["v*"]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Etiqueta existente a publicar como release (vacío = solo documentación)"
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -21,7 +17,7 @@ permissions:
 jobs:
   docs:
     name: Documentación
-    if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.tag == '' }}
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # gh-deploy en master; en PR no se usa
@@ -50,7 +46,6 @@ jobs:
 
       - name: Generar referencia Kotlin con Dokka
         run: |
-          chmod +x gradlew
           ./gradlew -I docs/dokka-init.gradle :app:dokkaGeneratePublicationHtml
           test -s app/build/dokka/html/index.html
           mkdir -p docs/referencia/api-kotlin
@@ -65,16 +60,14 @@ jobs:
 
   release:
     name: APK firmado
-    if: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.tag != '' }}
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
-      TAG: ${{ inputs.tag || github.ref_name }}
+      TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-java@v5
         with:
@@ -88,69 +81,41 @@ jobs:
       - name: Aceptar licencias del Android SDK
         run: yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
-      - run: chmod +x gradlew
-
       - name: Configurar Firebase
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
-            echo "::error title=Secreto faltante::GOOGLE_SERVICES_JSON es obligatorio."
-            exit 1
-          fi
-          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+        run: printf '%s' "${GOOGLE_SERVICES_JSON:?El secreto GOOGLE_SERVICES_JSON es obligatorio}" > app/google-services.json
 
-      - name: Configurar clave de firma
+      # app/build.gradle.kts crea el signingConfig solo si encuentra keystore, contraseña y alias
+      # (variables de entorno o local.properties). Las contraseñas no se escriben a disco.
+      - name: Firmar y compilar el APK de release
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_FILE: release.keystore
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEYSTORE_ALIAS: ${{ secrets.RELEASE_KEYSTORE_ALIAS }}
         run: |
-          for v in ANDROID_KEYSTORE_BASE64 RELEASE_KEYSTORE_PASSWORD RELEASE_KEYSTORE_ALIAS; do
-            if [ -z "${!v}" ]; then
-              echo "::error title=Secreto faltante::$v es obligatorio."
-              exit 1
-            fi
-          done
+          : "${ANDROID_KEYSTORE_BASE64:?El secreto ANDROID_KEYSTORE_BASE64 es obligatorio}"
+          : "${RELEASE_KEYSTORE_PASSWORD:?El secreto RELEASE_KEYSTORE_PASSWORD es obligatorio}"
+          : "${RELEASE_KEYSTORE_ALIAS:?El secreto RELEASE_KEYSTORE_ALIAS es obligatorio}"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.keystore
-          chmod 600 release.keystore
-          {
-            echo "RELEASE_KEYSTORE_FILE=release.keystore"
-            echo "RELEASE_KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD"
-            echo "RELEASE_KEYSTORE_ALIAS=$RELEASE_KEYSTORE_ALIAS"
-          } > local.properties
+          ./gradlew assembleRelease --stacktrace
 
-      - name: Compilar APK de release firmado
-        run: ./gradlew assembleRelease --stacktrace
-
-      - name: Preparar asset
-        id: asset
+      - name: Verificar la firma
         run: |
-          APK_NAME="amani-${TAG#v}.apk"
-          cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
-          echo "name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          APKSIGNER=$(printf '%s\n' "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk > certs.txt
+          cat certs.txt
+          { echo "### Firma del APK"; grep "SHA-256" certs.txt; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          APK_NAME: ${{ steps.asset.outputs.name }}
         run: |
+          APK="amani-${TAG#v}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK_NAME" --clobber
+            gh release upload "$TAG" "$APK" --clobber
           else
-            gh release create "$TAG" "$APK_NAME" --title "Amani $TAG" --generate-notes
+            gh release create "$TAG" "$APK" --title "Amani $TAG" --generate-notes
           fi
-
-      - name: Resumen
-        if: always()
-        env:
-          APK_NAME: ${{ steps.asset.outputs.name }}
-        run: |
-          {
-            echo "## APK firmado"
-            echo "| Campo | Valor |"
-            echo "|---|---|"
-            echo "| Tag | \`$TAG\` |"
-            echo "| APK | \`$APK_NAME\` |"
-            echo "| Commit | \`${{ github.sha }}\` |"
-          } >> "$GITHUB_STEP_SUMMARY"

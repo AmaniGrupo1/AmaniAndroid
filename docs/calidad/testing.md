@@ -6,7 +6,7 @@ Esta página describe la estrategia de pruebas y aseguramiento de calidad del pr
 
 | Nivel | Ubicación | Archivos | Librerías empleadas | Qué se prueba |
 |---|---|---|---|---|
-| **Pruebas unitarias (JVM)** | [`app/src/test/`](https://github.com/AmaniGrupo1/AmaniAndroid/tree/master/app/src/test) | 84 | JUnit `4.13.2`, MockK `1.14.9`, Turbine `1.2.1`, `kotlinx-coroutines-test` `1.10.2`, MockWebServer `5.3.2` | 31 ViewModels (`LoginViewModelTest`, `PsicologoAgendaViewModelTest`, `DiarioEmocionalViewModelTest`, `PaymentViewModelTest`…), 26 casos de uso (`LoginUseCaseTest`, `SendMessageUseCaseTest`…), 10 repositorios y utilidades. |
+| **Pruebas unitarias (JVM)** | [`app/src/test/`](https://github.com/AmaniGrupo1/AmaniAndroid/tree/master/app/src/test) | 86 | JUnit `4.13.2`, MockK `1.14.9`, Turbine `1.2.1`, `kotlinx-coroutines-test` `1.10.2`, MockWebServer `5.3.2` | 31 ViewModels (`LoginViewModelTest`, `PsicologoAgendaViewModelTest`, `DiarioEmocionalViewModelTest`, `PaymentViewModelTest`…), 26 casos de uso (`LoginUseCaseTest`, `SendMessageUseCaseTest`…), 10 repositorios y utilidades. |
 | **Pruebas instrumentadas y UI** | [`app/src/androidTest/`](https://github.com/AmaniGrupo1/AmaniAndroid/tree/master/app/src/androidTest) | 5 | AndroidX JUnit `1.3.0`, Espresso `3.7.0`, UIAutomator `2.3.0`, Compose UI Test JUnit4, MockK Android | Flujos de interfaz en Compose (`LoginScreenTest`, `ChatScreenTest`, `EstadisticasPsicologoScreenTest`). |
 
 En [`app/build.gradle.kts`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/build.gradle.kts) se activa `unitTests.isReturnDefaultValues = true` dentro de `testOptions` para permitir que las pruebas JVM interactúen con llamadas auxiliares del SDK de Android sin lanzar excepciones `Method ... not mocked`.
@@ -20,7 +20,7 @@ En [`app/build.gradle.kts`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/mas
     ./gradlew connectedDebugAndroidTest # (2)!
     ```
 
-    1. Ejecuta las 84 clases de pruebas unitarias sobre la JVM local.
+    1. Ejecuta los 86 archivos de pruebas unitarias (415 pruebas) sobre la JVM local.
     2. Ejecuta las 5 clases de pruebas instrumentadas en un emulador o dispositivo conectado.
 
 === "Windows"
@@ -71,15 +71,9 @@ Por su parte, [`build.gradle.kts`](https://github.com/AmaniGrupo1/AmaniAndroid/b
 
 ## Tests del chat V2
 
-`ChatViewModelV2Test` (con un `FakeChatRepository` en memoria) y `ParseTimestampTest` cubren la lógica del chat activo. Los tests de chat anteriores (`ChatViewModelTest`, `ChatRepositoryImplTest`, casos de uso) ejercitan el stack V1 inactivo. Sigue pendiente el test de reglas con el emulador de Firebase. Ver [Auditoría del chat](chat-auditoria.md).
+`ChatViewModelV2Test` (con un `FakeChatRepository` en memoria) y `ParseTimestampTest` cubren la lógica del chat activo. Los tests de chat anteriores (`ChatViewModelTest`, `ChatRepositoryImplTest`, casos de uso) ejercitan el stack V1 inactivo. Sigue pendiente el test de reglas con el emulador de Firebase. Ver [Auditoría del chat](../funcionalidades/chat/pruebas-y-auditoria.md).
 
 ## Siguientes pasos
 
-- Consulta [CI/CD y publicación](despliegue.md) para ver cómo se ejecutan los tests Robo e instrumentados en Firebase Test Lab.
-- Revisa [Decisiones y roadmap](limitaciones-y-roadmap.md) para ver los objetivos de incremento de cobertura.
-
-*[JVM]: Java Virtual Machine
-*[UI]: User Interface (Interfaz de usuario)
-*[DI]: Dependency Injection (Inyección de dependencias)
-*[DTO]: Data Transfer Object
-*[SDK]: Software Development Kit
+- Consulta [CI/CD y publicación](ci-cd.md) para ver qué ejecuta el CI; los tests instrumentados solo se compilan allí y se lanzan en local con `./gradlew connectedDebugAndroidTest`.
+- Revisa [Decisiones y roadmap](../proyecto/limitaciones.md) para ver los objetivos de incremento de cobertura.

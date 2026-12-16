@@ -35,7 +35,7 @@ flowchart TB
 ```
 
 1. **Presentación (`presentation/` y `ui/theme/`):** las pantallas en Jetpack Compose observan flujos `StateFlow` expuestos por los ViewModels (muchos de los cuales heredan de [`BaseViewModel`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/core/viewmodel/BaseViewModel.kt) para reportar excepciones no controladas a [`CrashReporter`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/core/crash/CrashReporter.kt)) y emiten acciones del usuario mediante llamadas a funciones del ViewModel.
-2. **Dominio (`domain/`):** encapsula las reglas de negocio en 25 casos de uso (`domain/usecases/`), modelos de dominio (`domain/models/`) y el contrato [`ChatRepository`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/domain/repository/ChatRepository.kt).
+2. **Dominio (`domain/`):** encapsula las reglas de negocio en 37 casos de uso (`domain/usecases/`), modelos de dominio (`domain/models/`) y el contrato [`ChatRepository`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/domain/repository/ChatRepository.kt).
 3. **Datos (`data/` y `dto/`):** implementa los repositorios que coordinan las 16 interfaces Retrofit (`data/remoto/`), servicios Firebase, persistencia de sesión en DataStore y la base de datos local Room (`data/local/diario/`).
 
 !!! note "Matices de la arquitectura real en el código"
@@ -87,16 +87,13 @@ if (body != null) {
 - **Sincronización diferida del diario:** el diario emocional opera en modo *offline-first* sobre Room (`AmaniDatabase`) y encola un [`SyncDiarioWorker`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/remoto/SyncDiarioWorker.kt) en WorkManager con restricción de conectividad (`NetworkType.CONNECTED`).
 - **Sistema de diseño propio sobre Material 3:** [`DECISIONES.md`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/DECISIONES.md) documenta la desactivación de Dynamic Color (`DEC-02`) y la creación de `LocalAmaniColors` (`DEC-05`) para garantizar contraste WCAG AA.
 
-<!-- TODO: confirmar el motivo histórico de elegir Koin frente a Hilt y Retrofit frente a Ktor si existe documentación previa del equipo -->
+!!! question "Pendiente de confirmar"
+    Estos datos dependen del equipo y no se pueden verificar en el repositorio:
+
+    - El motivo histórico de elegir Koin frente a Hilt y Retrofit frente a Ktor si existe documentación previa del equipo.
 
 ## Siguientes pasos
 
 - Revisa la [Estructura del proyecto](estructura-proyecto.md) para ver el árbol completo de paquetes.
 - Consulta la [Capa UI](capa-ui.md) y [Navegación](navegacion.md) para profundizar en la presentación.
 - Explora [Inyección de dependencias](inyeccion-dependencias.md) para ver cómo Koin conecta estas capas.
-
-*[MVVM]: Model-View-ViewModel
-*[UDF]: Unidirectional Data Flow (Flujo de datos unidireccional)
-*[JWT]: JSON Web Token
-*[RTDB]: Firebase Realtime Database
-*[WCAG]: Web Content Accessibility Guidelines

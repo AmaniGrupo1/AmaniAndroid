@@ -3,3 +3,5 @@ mkdocs-material[imaging]>=9.7,<9.8
 mkdocs-glightbox
 mkdocs-minify-plugin
 mkdocs-git-revision-date-localized-plugin
+mkdocs-gen-files>=0.5,<1
+mkdocs-redirects>=1.2,<2

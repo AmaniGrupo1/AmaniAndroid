@@ -4,7 +4,7 @@ Esta página documenta la arquitectura de navegación implementada con **Jetpack
 
 ## Grafo principal y bifurcación por rol
 
-El punto de partida (`startDestination`) en [`NavGraph`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/presentation/navigation/navGraph/NavGraph.kt) es `Screens.principal.route` (`"principal"`). Tras autenticarse o restaurar la sesión desde [`UserSessionDataStore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/local/UserSessionDataStore.kt), el usuario navega al panel de su rol:
+El punto de partida (`startDestination`) en [`NavGraph`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/presentation/navigation/navGraph/NavGraph.kt) es `Screens.principal.route` (`"principal"`). Tras autenticarse (la sesión se guarda en [`UserSessionDataStore`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/data/local/UserSessionDataStore.kt)), el usuario navega al panel de su rol; abrir la app con una sesión guardada **no** salta la pantalla de bienvenida:
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Rutas con argumentos y codificación segura
 
-[`Screens`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/presentation/navigation/screen/Screens.kt) es una `sealed class` con **43 destinos** (42 registrados en `NavGraph.kt`; `Screens.settingsPsicologo` y `Screens.settingPsicologo` coexisten apuntando a `SettingsPsychologistScreen`). Las rutas parametrizadas exponen funciones factoría que aplican `Uri.encode()` cuando los argumentos contienen texto libre o fechas:
+[`Screens`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/app/src/main/java/org/ies/tierno/applicationamani/presentation/navigation/screen/Screens.kt) es una `sealed class` con **47 destinos**, todos registrados en `NavGraph.kt` (`Screens.settingsPsicologo` y `Screens.settingPsicologo` coexisten apuntando a `SettingsPsychologistScreen`). Las rutas parametrizadas exponen funciones factoría que aplican `Uri.encode()` cuando los argumentos contienen texto libre o fechas:
 
 | Objeto en `Screens` | Patrón de ruta | Argumentos (`NavType`) |
 |---|---|---|
@@ -83,6 +83,3 @@ Cuando el usuario selecciona una conversación en [`ChatListScreen`](https://git
 
 - Consulta [Capa UI](capa-ui.md) para ver el detalle de las pantallas y componentes.
 - Revisa [Inyección de dependencias](inyeccion-dependencias.md) para ver cómo `ChatModule` resuelve los parámetros de navegación en `ChatViewModelV2`.
-
-*[URI]: Uniform Resource Identifier
-*[UI]: User Interface (Interfaz de usuario)

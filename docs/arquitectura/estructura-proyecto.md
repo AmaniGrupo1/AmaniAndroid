@@ -25,7 +25,7 @@ include(":app")
 
 ```text title="Estructura raíz y módulo :app"
 AmaniAndroid/
-├── .github/workflows/          # Pipelines CI/CD (ci.yml: tests, build y Test Lab; entrega.yml: docs y release)
+├── .github/workflows/          # Pipelines CI/CD (ci.yml: tests y build; entrega.yml: docs y release)
 ├── config/detekt/detekt.yml    # Reglas de análisis estático Detekt
 ├── database/rules.json         # Reglas de Firebase Realtime Database
 ├── firestore.rules             # Reglas de seguridad de Cloud Firestore
@@ -37,7 +37,7 @@ AmaniAndroid/
     ├── proguard-rules.pro      # Reglas de retención para Crashlytics y trazas
     └── src/
         ├── main/               # Código de producción, AndroidManifest.xml y recursos
-        ├── test/               # 84 archivos de pruebas unitarias JVM
+        ├── test/               # 86 archivos de pruebas unitarias JVM
         └── androidTest/        # 5 archivos de pruebas instrumentadas / Compose UI
 ```
 
@@ -64,11 +64,11 @@ org.ies.tierno.applicationamani/
 │   ├── events/                 # Eventos de dominio
 │   ├── models/                 # Modelos de negocio y enums (Rol, EstadoCita, SyncStatus, TicketSoporte)
 │   ├── repository/             # Contrato ChatRepository
-│   └── usecases/               # 25 casos de uso agrupados por feature
+│   └── usecases/               # 37 casos de uso agrupados por feature
 ├── dto/                        # Objetos de transferencia de datos (peticiones y respuestas REST)
 ├── presentation/
 │   ├── components/             # Componentes heredados (BottomBar)
-│   ├── navigation/             # Screens (sealed class con 43 rutas), NavGraph y NavExtensions
+│   ├── navigation/             # Screens (sealed class con 47 rutas), NavGraph y NavExtensions
 │   ├── screens/profile/        # Pantallas de perfil (PacienteProfileScreen, PsicologoProfileScreen)
 │   ├── ui/                     # Pantallas por rol (AdminView, pacienteView, psicologoView, chat, diario...)
 │   └── viewmodels/             # 38 ViewModels organizados por feature
@@ -82,11 +82,5 @@ org.ies.tierno.applicationamani/
 
 ## Siguientes pasos
 
-- Consulta la [Arquitectura](arquitectura.md) para entender cómo se comunican estas capas.
-- Revisa la [Capa UI](capa-ui.md) y la [Capa de datos](referencia/datos-y-persistencia.md) para ver el detalle de cada paquete.
-
-*[CI]: Continuous Integration (Integración continua)
-*[CD]: Continuous Deployment (Entrega continua)
-*[DTO]: Data Transfer Object
-*[FCM]: Firebase Cloud Messaging
-*[JVM]: Java Virtual Machine
+- Consulta la [Arquitectura](index.md) para entender cómo se comunican estas capas.
+- Revisa la [Capa UI](capa-ui.md) y la [Capa de datos](datos-y-persistencia.md) para ver el detalle de cada paquete.

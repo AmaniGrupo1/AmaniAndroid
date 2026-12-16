@@ -4,24 +4,6 @@ Este documento establece los estándares visuales, de interacción y de arquitec
 
 ---
 
-## Índice Navegable
-
-1.  [Visión General](#1-visión-general)
-2.  [Sistema de Color (Color System)](#2-sistema-de-color-color-system)
-3.  [Tipografía (Type Scale)](#3-tipografía-type-scale)
-4.  [Elevación y Sombras (Elevation)](#4-elevación-y-sombras-elevation)
-5.  [Formas (Shape System)](#5-formas-shape-system)
-6.  [Espaciado y Grid](#6-espaciado-y-grid)
-7. 
-7.  [Iconografía](#7-iconografía)
-8.  [Componentes (Component Inventory)](#8-componentes-component-inventory)
-9.  [Movimiento y Animación (Motion)](#9-movimiento-y-animación-motion)
-10. [Accesibilidad](#10-accesibilidad)
-11. [Tokens de Diseño (Design Tokens)](#11-tokens-de-diseño-design-tokens)
-12. [Guía de Implementación](#12-guía-de-implementación)
-
----
-
 ## 1. Visión General
 
 ### Nombre del Proyecto
@@ -292,3 +274,8 @@ body {
 
 ---
 *Referencia oficial: [Material Design 3 Spec](https://m3.material.io)*
+
+## Siguientes pasos
+
+- Consulta los tokens y componentes concretos del código en el [Sistema de diseño](design-system.md).
+- Revisa por qué se eligió cada color en la [Auditoría de paleta](palette-audit.md) y en las decisiones [DEC-01](../decisiones/dec-01.md) a [DEC-09](../decisiones/dec-09.md).

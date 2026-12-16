@@ -168,3 +168,8 @@ Text(
     style = MaterialTheme.typography.titleLarge,
 )
 ```
+
+## Siguientes pasos
+
+- Lee la [Guía de diseño](index.md) para los principios de Material Design 3 que respalda este sistema.
+- Aplícalo al crear una pantalla con [Añadir una pantalla](../guias/anadir-pantalla.md).

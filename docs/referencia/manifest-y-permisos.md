@@ -42,17 +42,9 @@ El bloque `<application>` registra [`AmaniApplication`](https://github.com/Amani
 | **`<meta-data>`** | `firebase_crashlytics_collection_enabled` | — | Recibe el placeholder `${crashlyticsCollectionEnabled}` (`false` en `debug`, `true` en `release`). |
 
 !!! warning "Consideraciones de seguridad en el Manifest"
-    El manifiesto declara `android:usesCleartextTraffic="true"` y `android:allowBackup="true"`. Consulta [Seguridad y privacidad](seguridad-y-alcance.md) para ver el impacto de estas banderas y las recomendaciones registradas en [`PLAN-MEJORA.md`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/PLAN-MEJORA.md).
+    El manifiesto declara `android:usesCleartextTraffic="true"` y `android:allowBackup="true"`. Consulta [Seguridad y privacidad](../calidad/seguridad-y-privacidad.md) para ver el impacto de estas banderas y las recomendaciones registradas en [`PLAN-MEJORA.md`](https://github.com/AmaniGrupo1/AmaniAndroid/blob/master/PLAN-MEJORA.md).
 
 ## Siguientes pasos
 
-- Revisa [Seguridad y privacidad](seguridad-y-alcance.md) para el análisis de tráfico de red, reglas de backup y protección de secretos.
-- Consulta [Build y configuración](referencia/configuracion.md) para ver cómo se inyecta `crashlyticsCollectionEnabled` desde `app/build.gradle.kts`.
-
-*[HTTP]: Hypertext Transfer Protocol
-*[HTTPS]: Hypertext Transfer Protocol Secure
-*[REST]: Representational State Transfer
-*[PDF]: Portable Document Format
-*[RAG]: Retrieval-Augmented Generation
-*[URI]: Uniform Resource Identifier
-*[FCM]: Firebase Cloud Messaging
+- Revisa [Seguridad y privacidad](../calidad/seguridad-y-privacidad.md) para el análisis de tráfico de red, reglas de backup y protección de secretos.
+- Consulta [Build y configuración](configuracion.md) para ver cómo se inyecta `crashlyticsCollectionEnabled` desde `app/build.gradle.kts`.

@@ -70,8 +70,6 @@ erDiagram
 !!! note "Estructuras locales frente a esquema de servidor"
     `ENTRADAS_DIARIO_EMOCIONAL` es una tabla SQLite gestionada por Room, mientras que `USER_SESSION` representa preferencias clave-valor en DataStore. El esquema relacional del backend no forma parte de este repositorio.
 
-<!-- TODO: confirmar el modelo de datos remoto del backend desde una especificación aprobada por el equipo de servidor -->
-
 ## Ejemplo real de flujo offline-first: Diario emocional
 
 El módulo de diario emocional permite crear, editar y borrar entradas sin conexión y sincronizarlas automáticamente cuando vuelve la red:
@@ -92,14 +90,12 @@ override suspend fun doWork(): Result {
 }
 ```
 
+!!! question "Pendiente de confirmar"
+    Estos datos dependen del equipo y no se pueden verificar en el repositorio:
+
+    - El modelo de datos remoto del backend desde una especificación aprobada por el equipo de servidor.
+
 ## Siguientes pasos
 
-- Consulta el catálogo completo de rutas HTTP en [API y endpoints](api-endpoints.md).
-- Revisa cómo se registran `AmaniDatabase`, los DAOs y los repositorios en [Inyección de dependencias](../inyeccion-dependencias.md).
-
-*[DAO]: Data Access Object
-*[DTO]: Data Transfer Object
-*[JWT]: JSON Web Token
-*[HTTP]: Hypertext Transfer Protocol
-*[REST]: Representational State Transfer
-*[PK]: Primary Key (Clave primaria)
+- Consulta el catálogo completo de rutas HTTP en [API y endpoints](../referencia/api-endpoints.md).
+- Revisa cómo se registran `AmaniDatabase`, los DAOs y los repositorios en [Inyección de dependencias](inyeccion-dependencias.md).
